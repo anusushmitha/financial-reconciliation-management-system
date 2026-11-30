@@ -466,9 +466,8 @@ export const ExceptionDetailPage: React.FC = () => {
                         Engine 1: ML Anomaly Detector
                       </span>
                     </div>
-                    <span style={{
+                    <span className="mono-num" style={{
                       fontSize: '11px',
-                      fontFamily: 'monospace',
                       fontWeight: 700,
                       padding: '2px 8px',
                       backgroundColor: '#F0F9FF',
@@ -488,11 +487,11 @@ export const ExceptionDetailPage: React.FC = () => {
                     const signals: string[] = Array.isArray(ev.signals) ? ev.signals : [];
 
                     const riskColors = {
-                      CRITICAL: { bg: '#FEF2F2', border: '#FECACA', text: '#991B1B', bar: '#DC2626' },
-                      HIGH: { bg: '#FFFBEB', border: '#FDE68A', text: '#92400E', bar: '#D97706' },
-                      MEDIUM: { bg: '#EFF6FF', border: '#BFDBFE', text: '#1E40AF', bar: '#2563EB' },
-                      MODERATE: { bg: '#EFF6FF', border: '#BFDBFE', text: '#1E40AF', bar: '#2563EB' },
-                      LOW: { bg: '#F0FDF4', border: '#BBF7D0', text: '#166534', bar: '#16A34A' },
+                      CRITICAL: { bg: '#FEF2F2', border: '#FECACA', text: '#991B1B', bar: '#B91C1C' },
+                      HIGH: { bg: '#FFFBEB', border: '#FDE68A', text: '#92400E', bar: '#B45309' },
+                      MEDIUM: { bg: '#EFF6FF', border: '#BFDBFE', text: '#1E40AF', bar: '#1D4ED8' },
+                      MODERATE: { bg: '#EFF6FF', border: '#BFDBFE', text: '#1E40AF', bar: '#1D4ED8' },
+                      LOW: { bg: '#F0FDF4', border: '#BBF7D0', text: '#166534', bar: '#15803D' },
                     }[riskLevel as 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'MODERATE' | 'LOW'] || { bg: '#F8FAFC', border: '#E2E8F0', text: '#334155', bar: '#64748B' };
 
                     const savedPolicyRaw = localStorage.getItem('lendguard_matching_policy');
@@ -992,16 +991,16 @@ export const ExceptionDetailPage: React.FC = () => {
                 <tbody>
                   {lines.map((line, idx) => (
                     <tr key={idx} style={{ borderBottom: '1px solid #F1F5F9' }}>
-                      <td style={{ padding: '10px 14px', fontFamily: 'monospace', fontWeight: 700, color: 'var(--primary)' }}>
+                      <td className="mono-num" style={{ padding: '10px 14px', fontWeight: 700, color: 'var(--primary)' }}>
                         {line.code}
                       </td>
                       <td style={{ padding: '10px 14px', color: '#1E293B' }}>
                         {line.name}
                       </td>
-                      <td style={{ padding: '10px 14px', textAlign: 'right', fontFamily: 'monospace', fontWeight: 600, color: line.debit > 0 ? '#0F172A' : '#94A3B8' }}>
+                      <td className="mono-num" style={{ padding: '10px 14px', textAlign: 'right', fontWeight: 600, color: line.debit > 0 ? '#0F172A' : '#94A3B8' }}>
                         {line.debit > 0 ? line.debit.toFixed(2) : '—'}
                       </td>
-                      <td style={{ padding: '10px 14px', textAlign: 'right', fontFamily: 'monospace', fontWeight: 600, color: line.credit > 0 ? '#0F172A' : '#94A3B8' }}>
+                      <td className="mono-num" style={{ padding: '10px 14px', textAlign: 'right', fontWeight: 600, color: line.credit > 0 ? '#0F172A' : '#94A3B8' }}>
                         {line.credit > 0 ? line.credit.toFixed(2) : '—'}
                       </td>
                     </tr>
@@ -1011,10 +1010,10 @@ export const ExceptionDetailPage: React.FC = () => {
                     <td colSpan={2} style={{ padding: '10px 14px', textAlign: 'right', color: '#475569' }}>
                       Trial Balance Totals:
                     </td>
-                    <td style={{ padding: '10px 14px', textAlign: 'right', fontFamily: 'monospace', color: '#0F172A' }}>
+                    <td className="mono-num" style={{ padding: '10px 14px', textAlign: 'right', color: '#0F172A' }}>
                       {totalDebit.toFixed(2)}
                     </td>
-                    <td style={{ padding: '10px 14px', textAlign: 'right', fontFamily: 'monospace', color: '#0F172A' }}>
+                    <td className="mono-num" style={{ padding: '10px 14px', textAlign: 'right', color: '#0F172A' }}>
                       {totalCredit.toFixed(2)}
                     </td>
                   </tr>
@@ -1026,11 +1025,11 @@ export const ExceptionDetailPage: React.FC = () => {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '12px', fontSize: '11px', color: '#64748B' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 {isBalanced ? (
-                  <CheckCircle2 size={14} style={{ color: '#16A34A' }} />
+                  <CheckCircle2 size={14} style={{ color: '#15803D' }} />
                 ) : (
-                  <AlertTriangle size={14} style={{ color: '#DC2626' }} />
+                  <AlertTriangle size={14} style={{ color: '#B91C1C' }} />
                 )}
-                <span style={{ fontWeight: 600, color: isBalanced ? '#16A34A' : '#DC2626' }}>
+                <span style={{ fontWeight: 600, color: isBalanced ? '#15803D' : '#B91C1C' }}>
                   {isBalanced ? 'Dual-Entry Trial Balance Verified (Variance: 0.00)' : 'Trial Balance Imbalance Detected'}
                 </span>
               </div>

@@ -259,7 +259,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <BorderBeam size={280} duration={8} colorFrom="#2563EB" colorTo="#38BDF8" borderWidth={2} />
+        <BorderBeam size={280} duration={8} colorFrom="#1D4ED8" colorTo="#0F766E" borderWidth={2} />
 
         {/* Input Bar */}
         <div
@@ -292,9 +292,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
             }}
           />
           <span
+            className="mono-num"
             style={{
               fontSize: '11px',
-              fontFamily: 'monospace',
               padding: '2px 6px',
               borderRadius: '4px',
               backgroundColor: '#F1F5F9',

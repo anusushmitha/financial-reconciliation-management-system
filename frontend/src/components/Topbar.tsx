@@ -137,9 +137,9 @@ export const Topbar: React.FC<TopbarProps> = ({
           <Search size={14} style={{ color: 'var(--primary)' }} />
           <span style={{ fontWeight: 500 }}>Search or jump to...</span>
           <kbd
+            className="mono-num"
             style={{
               fontSize: '10px',
-              fontFamily: 'monospace',
               padding: '1px 5px',
               borderRadius: '4px',
               backgroundColor: '#FFFFFF',
@@ -183,7 +183,7 @@ export const Topbar: React.FC<TopbarProps> = ({
           const isDegraded = clusterStatus.status === 'Degraded';
           const bg = isOnline ? '#F0FDF4' : isDegraded ? '#FEF3C7' : '#FEF2F2';
           const border = isOnline ? '#BBF7D0' : isDegraded ? '#FDE68A' : '#FECACA';
-          const dot = isOnline ? '#16A34A' : isDegraded ? '#D97706' : '#DC2626';
+          const dot = isOnline ? '#15803D' : isDegraded ? '#B45309' : '#B91C1C';
           const fg = isOnline ? '#166534' : isDegraded ? '#92400E' : '#991B1B';
           const label = isOnline
             ? `AI CLUSTER ONLINE • ${clusterStatus.latencyMs ?? 12}ms`

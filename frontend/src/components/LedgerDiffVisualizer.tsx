@@ -38,7 +38,7 @@ export const LedgerDiffVisualizer: React.FC<LedgerDiffVisualizerProps> = ({
 
   return (
     <SpotlightCard
-      spotlightColor="rgba(37, 99, 235, 0.09)"
+      spotlightColor="rgba(29, 78, 216, 0.09)"
       style={{
         padding: '24px',
         backgroundColor: '#FFFFFF',

@@ -166,38 +166,38 @@ export const LoginPage: React.FC = () => {
           <button
             type="button"
             className="btn btn-secondary"
-            style={{ fontSize: '12px', padding: '8px 10px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', backgroundColor: '#F8FAFC' }}
+            style={{ fontSize: '12px', padding: '8px 10px', height: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', backgroundColor: '#F8FAFC' }}
             onClick={() => fillCredentials('admin')}
           >
             <span style={{ fontWeight: 600, color: 'var(--primary)' }}>Administrator</span>
-            <span style={{ fontSize: '10px', color: '#94A3B8' }}>staging.admin (Full Control)</span>
+            <span className="mono-num" style={{ fontSize: '10px', color: '#64748B' }}>staging.admin (Full Control)</span>
           </button>
           <button
             type="button"
             className="btn btn-secondary"
-            style={{ fontSize: '12px', padding: '8px 10px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', backgroundColor: '#F8FAFC' }}
+            style={{ fontSize: '12px', padding: '8px 10px', height: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', backgroundColor: '#F8FAFC' }}
             onClick={() => fillCredentials('analyst')}
           >
-            <span style={{ fontWeight: 600, color: '#16A34A' }}>Operational Analyst</span>
-            <span style={{ fontSize: '10px', color: '#94A3B8' }}>staging.analyst (Queue)</span>
+            <span style={{ fontWeight: 600, color: '#15803D' }}>Operational Analyst</span>
+            <span className="mono-num" style={{ fontSize: '10px', color: '#64748B' }}>staging.analyst (Queue)</span>
           </button>
           <button
             type="button"
             className="btn btn-secondary"
-            style={{ fontSize: '12px', padding: '8px 10px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', backgroundColor: '#F8FAFC' }}
+            style={{ fontSize: '12px', padding: '8px 10px', height: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', backgroundColor: '#F8FAFC' }}
             onClick={() => fillCredentials('anu')}
           >
-            <span style={{ fontWeight: 600, color: '#8B5CF6' }}>Anu Sushmitha</span>
-            <span style={{ fontSize: '10px', color: '#94A3B8' }}>sanushusmitha@gmail.com</span>
+            <span style={{ fontWeight: 600, color: '#7C3AED' }}>Anu Sushmitha</span>
+            <span className="mono-num" style={{ fontSize: '10px', color: '#64748B' }}>sanushusmitha@gmail.com</span>
           </button>
           <button
             type="button"
             className="btn btn-secondary"
-            style={{ fontSize: '12px', padding: '8px 10px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', backgroundColor: '#F8FAFC' }}
+            style={{ fontSize: '12px', padding: '8px 10px', height: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', backgroundColor: '#F8FAFC' }}
             onClick={() => fillCredentials('co_admin')}
           >
-            <span style={{ fontWeight: 600, color: '#0284C7' }}>Dev Admin</span>
-            <span style={{ fontSize: '10px', color: '#94A3B8' }}>admin@example.com</span>
+            <span style={{ fontWeight: 600, color: '#0369A1' }}>Dev Admin</span>
+            <span className="mono-num" style={{ fontSize: '10px', color: '#64748B' }}>admin@example.com</span>
           </button>
         </div>
       </div>

@@ -109,10 +109,10 @@ export const LedgerDiffVisualizer: React.FC<LedgerDiffVisualizerProps> = ({
                 </div>
 
                 <div>
-                  <span style={{ fontSize: '11px', color: '#64748B', display: 'block', marginBottom: '2px' }}>
+                  <span style={{ fontSize: '11px', color: '#64748B', display: 'block', marginBottom: '2px', fontWeight: 600, letterSpacing: '0.04em' }}>
                     LEDGER AMOUNT
                   </span>
-                  <div style={{ fontSize: '20px', fontWeight: 800, color: '#0F172A', fontFamily: 'monospace' }}>
+                  <div className="mono-num" style={{ fontSize: '20px', fontWeight: 800, color: '#0F172A' }}>
                     {internalTx.currency} {Number(internalTx.amount).toFixed(2)}
                   </div>
                 </div>
@@ -120,7 +120,7 @@ export const LedgerDiffVisualizer: React.FC<LedgerDiffVisualizerProps> = ({
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', paddingTop: '8px', borderTop: '1px solid #E2E8F0' }}>
                   <div>
                     <span style={{ fontSize: '11px', color: '#64748B', display: 'block' }}>RECORD DATE</span>
-                    <span style={{ fontSize: '12px', fontWeight: 600, color: '#334155' }}>
+                    <span className="mono-num" style={{ fontSize: '12px', fontWeight: 600, color: '#334155' }}>
                       {new Date(internalTx.transactionDate).toLocaleDateString()}
                     </span>
                   </div>
@@ -133,8 +133,8 @@ export const LedgerDiffVisualizer: React.FC<LedgerDiffVisualizerProps> = ({
                 </div>
               </div>
             ) : (
-              <div style={{ padding: '24px 12px', textAlign: 'center', color: '#DC2626', backgroundColor: '#FEF2F2', borderRadius: '8px', border: '1px dashed #FECACA' }}>
-                <AlertCircle size={24} style={{ margin: '0 auto 8px', color: '#DC2626' }} />
+              <div style={{ padding: '24px 12px', textAlign: 'center', color: '#B91C1C', backgroundColor: '#FEF2F2', borderRadius: '8px', border: '1px dashed #FECACA' }}>
+                <AlertCircle size={24} style={{ margin: '0 auto 8px', color: '#B91C1C' }} />
                 <div style={{ fontSize: '13px', fontWeight: 600 }}>Missing Internal Transaction</div>
                 <div style={{ fontSize: '11px', color: '#991B1B', marginTop: '4px' }}>
                   No core loan repayment record linked to this external settlement.
@@ -152,8 +152,9 @@ export const LedgerDiffVisualizer: React.FC<LedgerDiffVisualizerProps> = ({
             alignItems: 'center',
             justifyContent: 'center',
             gap: '12px',
-            padding: '12px 16px',
-            backgroundColor: '#F1F5F9',
+            padding: '14px 16px',
+            backgroundColor: '#F8FAFC',
+            border: '1px solid var(--border)',
             borderRadius: '10px',
             minWidth: '160px',
           }}
@@ -163,11 +164,11 @@ export const LedgerDiffVisualizer: React.FC<LedgerDiffVisualizerProps> = ({
               AMOUNT VARIANCE
             </span>
             <div
+              className="mono-num"
               style={{
                 fontSize: '16px',
                 fontWeight: 800,
-                color: isAmountMatch ? '#16A34A' : '#DC2626',
-                fontFamily: 'monospace',
+                color: isAmountMatch ? '#15803D' : '#B91C1C',
                 marginTop: '2px',
               }}
             >

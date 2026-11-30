@@ -120,11 +120,13 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           <div
             key={t.id}
             style={{
-              backgroundColor: '#FFFFFF',
-              border: `1px solid ${getBorderColor(t.type)}`,
+              backgroundColor: 'rgba(255, 255, 255, 0.96)',
+              backdropFilter: 'blur(8px)',
+              border: '1px solid var(--border)',
+              borderLeft: `3px solid ${getBorderColor(t.type)}`,
               borderRadius: '10px',
               padding: '12px 14px',
-              boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
+              boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -6px rgba(15, 23, 42, 0.08)',
               display: 'flex',
               alignItems: 'flex-start',
               gap: '10px',

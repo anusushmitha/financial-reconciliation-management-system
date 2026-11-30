@@ -79,19 +79,19 @@ export const TransactionDetailPage: React.FC = () => {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid var(--border)', paddingBottom: '20px', marginBottom: '20px' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <h2 style={{ fontSize: '20px', fontWeight: 700, margin: 0, color: 'var(--text-main)', fontFamily: 'monospace' }}>
+              <h2 className="mono-num" style={{ fontSize: '20px', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>
                 {tx.transactionReference}
               </h2>
               <StatusBadge status={tx.status} />
               <StatusBadge status={tx.sourceType} />
             </div>
-            <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '6px 0 0' }}>
+            <p className="mono-num" style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '6px 0 0' }}>
               System Transaction ID: {tx.id}
             </p>
           </div>
           <div style={{ textAlign: 'right' }}>
-            <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Transaction Amount</span>
-            <div style={{ fontSize: '24px', fontWeight: 700, color: 'var(--text-main)' }}>
+            <span style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>Transaction Amount</span>
+            <div className="mono-num" style={{ fontSize: '26px', fontWeight: 700, color: 'var(--text-main)' }}>
               {tx.currency} {Number(tx.amount).toFixed(2)}
             </div>
           </div>
@@ -190,13 +190,14 @@ export const TransactionDetailPage: React.FC = () => {
           <h4 style={{ fontSize: '15px', fontWeight: 600, margin: 0 }}>Raw Parsed Payload</h4>
         </div>
         <pre
+          className="mono-num"
           style={{
-            backgroundColor: '#0F172A',
+            backgroundColor: '#0B0F19',
             color: '#38BDF8',
             padding: '16px',
-            borderRadius: '8px',
+            borderRadius: '10px',
+            border: '1px solid rgba(255, 255, 255, 0.08)',
             fontSize: '12px',
-            fontFamily: 'Consolas, Monaco, monospace',
             overflowX: 'auto',
             margin: 0,
           }}

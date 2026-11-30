@@ -140,19 +140,19 @@ export const ValidationResultsPage: React.FC = () => {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid var(--border)', paddingBottom: '18px', marginBottom: '20px' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <h2 style={{ fontSize: '18px', fontWeight: 700, margin: 0, fontFamily: 'monospace' }}>
+                <h2 className="mono-num" style={{ fontSize: '18px', fontWeight: 700, margin: 0 }}>
                   <DecryptedText text={batch.batchReference} speed={30} />
                 </h2>
                 <StatusBadge status={batch.status} />
                 <StatusBadge status={batch.sourceType} />
               </div>
               <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '4px 0 0' }}>
-                File: {batch.fileName} • Uploaded on {new Date(batch.createdAt).toLocaleString()}
+                File: {batch.fileName} • Uploaded on <span className="mono-num">{new Date(batch.createdAt).toLocaleString()}</span>
               </p>
             </div>
             <div style={{ textAlign: 'right' }}>
-              <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Validation Pass Rate</span>
-              <div style={{ fontSize: '20px', fontWeight: 700, color: valData.rejectedRows === 0 ? '#16A34A' : '#D97706' }}>
+              <span style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>Validation Pass Rate</span>
+              <div className="mono-num" style={{ fontSize: '22px', fontWeight: 700, color: valData.rejectedRows === 0 ? '#15803D' : '#B45309' }}>
                 {valData.totalRows > 0 ? `${((valData.validRows / valData.totalRows) * 100).toFixed(1)}%` : '0%'}
               </div>
             </div>
@@ -160,30 +160,30 @@ export const ValidationResultsPage: React.FC = () => {
 
           {/* Validation Metrics Grid */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px' }}>
-            <div style={{ padding: '16px', backgroundColor: '#F8FAFC', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-              <span style={{ fontSize: '12px', color: '#64748B', display: 'block', marginBottom: '4px' }}>Total Rows Processed</span>
-              <span style={{ fontSize: '24px', fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>
+            <div style={{ padding: '16px', backgroundColor: '#F8FAFC', borderRadius: '10px', border: '1px solid var(--border)' }}>
+              <span style={{ fontSize: '11px', color: '#64748B', display: 'block', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>Total Rows Processed</span>
+              <span className="mono-num" style={{ fontSize: '24px', fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>
                 <AnimatedCounter end={valData.totalRows} />
               </span>
             </div>
 
-            <div style={{ padding: '16px', backgroundColor: '#F0FDF4', borderRadius: '8px', border: '1px solid #BBF7D0' }}>
-              <span style={{ fontSize: '12px', color: '#166534', display: 'block', marginBottom: '4px' }}>Valid Records</span>
-              <span style={{ fontSize: '24px', fontWeight: 700, color: '#16A34A', display: 'block' }}>
+            <div style={{ padding: '16px', backgroundColor: '#F0FDF4', borderRadius: '10px', border: '1px solid #BBF7D0' }}>
+              <span style={{ fontSize: '11px', color: '#166534', display: 'block', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>Valid Records</span>
+              <span className="mono-num" style={{ fontSize: '24px', fontWeight: 700, color: '#15803D', display: 'block' }}>
                 <AnimatedCounter end={valData.validRows} />
               </span>
             </div>
 
-            <div style={{ padding: '16px', backgroundColor: '#FEF2F2', borderRadius: '8px', border: '1px solid #FECACA' }}>
-              <span style={{ fontSize: '12px', color: '#991B1B', display: 'block', marginBottom: '4px' }}>Rejected Rows</span>
-              <span style={{ fontSize: '24px', fontWeight: 700, color: '#DC2626', display: 'block' }}>
+            <div style={{ padding: '16px', backgroundColor: '#FEF2F2', borderRadius: '10px', border: '1px solid #FECACA' }}>
+              <span style={{ fontSize: '11px', color: '#991B1B', display: 'block', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>Rejected Rows</span>
+              <span className="mono-num" style={{ fontSize: '24px', fontWeight: 700, color: '#B91C1C', display: 'block' }}>
                 <AnimatedCounter end={valData.rejectedRows} />
               </span>
             </div>
 
-            <div style={{ padding: '16px', backgroundColor: '#FFFBEB', borderRadius: '8px', border: '1px solid #FDE68A' }}>
-              <span style={{ fontSize: '12px', color: '#92400E', display: 'block', marginBottom: '4px' }}>Duplicate Rows</span>
-              <span style={{ fontSize: '24px', fontWeight: 700, color: '#D97706', display: 'block' }}>
+            <div style={{ padding: '16px', backgroundColor: '#FFFBEB', borderRadius: '10px', border: '1px solid #FDE68A' }}>
+              <span style={{ fontSize: '11px', color: '#92400E', display: 'block', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>Duplicate Rows</span>
+              <span className="mono-num" style={{ fontSize: '24px', fontWeight: 700, color: '#B45309', display: 'block' }}>
                 <AnimatedCounter end={valData.duplicateRows} />
               </span>
             </div>
@@ -192,7 +192,7 @@ export const ValidationResultsPage: React.FC = () => {
       )}
 
       {/* Row-Level Errors Table */}
-      <div className="card">
+      <div className="card card-flush">
         <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border)' }}>
           <h3 style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-main)', margin: 0 }}>
             Row-Level Syntax & Reference Errors ({valData?.totalCount || 0})

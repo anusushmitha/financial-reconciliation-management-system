@@ -24,13 +24,13 @@ export const Badge: React.FC<BadgeProps> = ({
   const getColors = () => {
     switch (variant) {
       case 'success':
-        return { bg: 'rgba(22, 163, 74, 0.1)', color: '#16A34A', border: 'rgba(22, 163, 74, 0.25)', dot: '#16A34A' };
+        return { bg: 'rgba(21, 128, 61, 0.1)', color: '#15803D', border: 'rgba(21, 128, 61, 0.25)', dot: '#15803D' };
       case 'warning':
-        return { bg: 'rgba(217, 119, 6, 0.1)', color: '#D97706', border: 'rgba(217, 119, 6, 0.25)', dot: '#D97706' };
+        return { bg: 'rgba(180, 83, 9, 0.1)', color: '#B45309', border: 'rgba(180, 83, 9, 0.25)', dot: '#B45309' };
       case 'danger':
-        return { bg: 'rgba(220, 38, 38, 0.1)', color: '#DC2626', border: 'rgba(220, 38, 38, 0.25)', dot: '#DC2626' };
+        return { bg: 'rgba(185, 28, 28, 0.1)', color: '#B91C1C', border: 'rgba(185, 28, 28, 0.25)', dot: '#B91C1C' };
       case 'info':
-        return { bg: 'rgba(37, 99, 235, 0.1)', color: '#2563EB', border: 'rgba(37, 99, 235, 0.25)', dot: '#2563EB' };
+        return { bg: 'rgba(29, 78, 216, 0.1)', color: '#1D4ED8', border: 'rgba(29, 78, 216, 0.25)', dot: '#1D4ED8' };
       case 'purple':
         return { bg: 'rgba(124, 58, 237, 0.1)', color: '#7C3AED', border: 'rgba(124, 58, 237, 0.25)', dot: '#7C3AED' };
       case 'neutral':

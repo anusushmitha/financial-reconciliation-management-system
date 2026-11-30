@@ -110,15 +110,15 @@ export const ReconciliationDetailPage: React.FC = () => {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border)', paddingBottom: '18px', marginBottom: '20px', flexWrap: 'wrap', gap: '16px' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <h2 style={{ fontSize: '18px', fontWeight: 700, margin: 0, fontFamily: 'monospace', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <h2 className="mono-num" style={{ fontSize: '18px', fontWeight: 700, margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <span>Run #</span>
                   <DecryptedText text={run.id.slice(0, 8)} speed={30} />
                 </h2>
                 <StatusBadge status={run.status} />
               </div>
               <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '4px 0 0' }}>
-                Rule Version: <span style={{ fontWeight: 600, color: '#334155' }}>{run.ruleVersion}</span> • Started: {new Date(run.startedAt).toLocaleString()}
-                {run.completedAt && ` • Completed: ${new Date(run.completedAt).toLocaleString()}`}
+                Rule Version: <span className="mono-num" style={{ fontWeight: 600, color: '#334155' }}>{run.ruleVersion}</span> • Started: <span className="mono-num">{new Date(run.startedAt).toLocaleString()}</span>
+                {run.completedAt && <> • Completed: <span className="mono-num">{new Date(run.completedAt).toLocaleString()}</span></>}
               </p>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
@@ -127,38 +127,38 @@ export const ReconciliationDetailPage: React.FC = () => {
                 size={95}
                 strokeWidth={7}
                 label="Match Rate"
-                color="#16A34A"
+                color="#15803D"
               />
             </div>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
-            <div style={{ padding: '14px', backgroundColor: '#F8FAFC', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-              <span style={{ fontSize: '12px', color: '#64748B', display: 'block', marginBottom: '4px' }}>Internal Batch</span>
-              <span style={{ fontSize: '14px', fontWeight: 600, fontFamily: 'monospace', color: '#1E293B' }}>
+            <div style={{ padding: '14px', backgroundColor: '#F8FAFC', borderRadius: '10px', border: '1px solid var(--border)' }}>
+              <span style={{ fontSize: '11px', color: '#64748B', display: 'block', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>Internal Batch</span>
+              <span className="mono-num" style={{ fontSize: '14px', fontWeight: 600, color: '#0F172A' }}>
                 <DecryptedText text={run.internalBatchReference || run.internalBatchId.slice(0, 8)} speed={25} />
               </span>
-              <div style={{ fontSize: '11px', color: '#94A3B8', marginTop: '2px' }}>{run.totalInternal} rows evaluated</div>
+              <div className="mono-num" style={{ fontSize: '11px', color: '#94A3B8', marginTop: '2px' }}>{run.totalInternal} rows evaluated</div>
             </div>
 
-            <div style={{ padding: '14px', backgroundColor: '#F8FAFC', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-              <span style={{ fontSize: '12px', color: '#64748B', display: 'block', marginBottom: '4px' }}>External Batch</span>
-              <span style={{ fontSize: '14px', fontWeight: 600, fontFamily: 'monospace', color: '#1E293B' }}>
+            <div style={{ padding: '14px', backgroundColor: '#F8FAFC', borderRadius: '10px', border: '1px solid var(--border)' }}>
+              <span style={{ fontSize: '11px', color: '#64748B', display: 'block', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>External Batch</span>
+              <span className="mono-num" style={{ fontSize: '14px', fontWeight: 600, color: '#0F172A' }}>
                 <DecryptedText text={run.externalBatchReference || run.externalBatchId.slice(0, 8)} speed={25} />
               </span>
-              <div style={{ fontSize: '11px', color: '#94A3B8', marginTop: '2px' }}>{run.totalExternal} rows evaluated</div>
+              <div className="mono-num" style={{ fontSize: '11px', color: '#94A3B8', marginTop: '2px' }}>{run.totalExternal} rows evaluated</div>
             </div>
 
-            <div style={{ padding: '14px', backgroundColor: '#F0FDF4', borderRadius: '8px', border: '1px solid #BBF7D0' }}>
-              <span style={{ fontSize: '12px', color: '#166534', display: 'block', marginBottom: '4px' }}>Clean Matches</span>
-              <span style={{ fontSize: '24px', fontWeight: 700, color: '#16A34A', display: 'block' }}>
+            <div style={{ padding: '14px', backgroundColor: '#F0FDF4', borderRadius: '10px', border: '1px solid #BBF7D0' }}>
+              <span style={{ fontSize: '11px', color: '#166534', display: 'block', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>Clean Matches</span>
+              <span className="mono-num" style={{ fontSize: '26px', fontWeight: 700, color: '#15803D', display: 'block' }}>
                 <AnimatedCounter end={run.matchedCount} duration={1000} />
               </span>
             </div>
 
-            <div style={{ padding: '14px', backgroundColor: '#FEF2F2', borderRadius: '8px', border: '1px solid #FECACA' }}>
-              <span style={{ fontSize: '12px', color: '#991B1B', display: 'block', marginBottom: '4px' }}>Discrepancies Flagged</span>
-              <span style={{ fontSize: '24px', fontWeight: 700, color: '#DC2626', display: 'block' }}>
+            <div style={{ padding: '14px', backgroundColor: '#FEF2F2', borderRadius: '10px', border: '1px solid #FECACA' }}>
+              <span style={{ fontSize: '11px', color: '#991B1B', display: 'block', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>Discrepancies Flagged</span>
+              <span className="mono-num" style={{ fontSize: '26px', fontWeight: 700, color: '#B91C1C', display: 'block' }}>
                 <AnimatedCounter end={run.exceptionCount} duration={1000} />
               </span>
             </div>

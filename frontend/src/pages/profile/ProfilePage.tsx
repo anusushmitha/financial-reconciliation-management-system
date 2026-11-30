@@ -77,14 +77,14 @@ export const ProfilePage: React.FC = () => {
               <StatusBadge status={user.role} />
             </div>
             <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '4px 0 0' }}>
-              User ID: <span style={{ fontFamily: 'monospace' }}>{user.id}</span>
+              User ID: <span className="mono-num">{user.id}</span>
             </p>
           </div>
 
           <button
             className="btn btn-secondary"
             onClick={handleLogout}
-            style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#DC2626', borderColor: '#FECACA' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#B91C1C', borderColor: '#FECACA' }}
           >
             <LogOut size={16} />
             <span>Sign Out</span>

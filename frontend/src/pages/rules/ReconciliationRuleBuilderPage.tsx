@@ -194,8 +194,8 @@ export const ReconciliationRuleBuilderPage: React.FC = () => {
           onClick={() => applyPreset('strict')}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <span style={{ fontWeight: 700, fontSize: '14px', color: '#1E293B' }}>Strict Banking Policy</span>
-            <Shield size={16} style={{ color: '#DC2626' }} />
+            <span style={{ fontWeight: 700, fontSize: '14px', color: '#0F172A' }}>Strict Banking Policy</span>
+            <Shield size={16} style={{ color: '#B91C1C' }} />
           </div>
           <p style={{ fontSize: '12px', color: '#64748B', margin: '0 0 10px', lineHeight: 1.4 }}>
             0% tolerance, 0-day slippage. Flags every cent for audit perfection.
@@ -207,22 +207,22 @@ export const ReconciliationRuleBuilderPage: React.FC = () => {
 
         <SpotlightCard
           className="card"
-          spotlightColor="rgba(22, 163, 74, 0.15)"
+          spotlightColor="rgba(21, 128, 61, 0.15)"
           style={{
             padding: '16px',
-            border: policy.selectedPreset === 'balanced' ? '2px solid #16A34A' : '1px solid var(--border)',
+            border: policy.selectedPreset === 'balanced' ? '2px solid #15803D' : '1px solid var(--border)',
             cursor: 'pointer',
           }}
           onClick={() => applyPreset('balanced')}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <span style={{ fontWeight: 700, fontSize: '14px', color: '#1E293B' }}>Commercial Balanced</span>
-            <Sparkles size={16} style={{ color: '#16A34A' }} />
+            <span style={{ fontWeight: 700, fontSize: '14px', color: '#0F172A' }}>Commercial Balanced</span>
+            <Sparkles size={16} style={{ color: '#15803D' }} />
           </div>
           <p style={{ fontSize: '12px', color: '#64748B', margin: '0 0 10px', lineHeight: 1.4 }}>
             ±0.05% tolerance (₹10 cap), 3-day settlement window for clearing buffers.
           </p>
-          <span style={{ fontSize: '11px', fontWeight: 600, color: policy.selectedPreset === 'balanced' ? '#16A34A' : '#94A3B8' }}>
+          <span style={{ fontSize: '11px', fontWeight: 600, color: policy.selectedPreset === 'balanced' ? '#15803D' : '#94A3B8' }}>
             {policy.selectedPreset === 'balanced' ? '● Active Profile (Recommended)' : 'Click to apply'}
           </span>
         </SpotlightCard>

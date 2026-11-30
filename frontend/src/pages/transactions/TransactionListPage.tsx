@@ -175,7 +175,7 @@ export const TransactionListPage: React.FC = () => {
                     style={{ cursor: 'pointer' }}
                     onClick={() => navigate(`/transactions/${tx.id}`)}
                   >
-                    <td style={{ fontFamily: 'monospace', fontWeight: 600, color: 'var(--primary)' }}>
+                    <td className="mono-num" style={{ fontWeight: 600, color: 'var(--primary)', fontSize: '13px' }}>
                       <DecryptedText text={tx.transactionReference} speed={25} />
                     </td>
                     <td>
@@ -184,13 +184,13 @@ export const TransactionListPage: React.FC = () => {
                     <td style={{ fontSize: '13px', color: '#475569' }}>
                       {tx.transactionType || 'TRANSACTION'}
                     </td>
-                    <td style={{ fontSize: '13px', color: '#475569' }}>
+                    <td className="mono-num" style={{ fontSize: '12.5px', color: '#475569' }}>
                       {new Date(tx.transactionDate).toLocaleDateString()}
                     </td>
-                    <td style={{ fontWeight: 600, fontSize: '13px' }}>
+                    <td className="mono-num" style={{ fontWeight: 600, fontSize: '13px' }}>
                       {tx.currency} {Number(tx.amount).toFixed(2)}
                     </td>
-                    <td style={{ fontFamily: 'monospace', fontSize: '12px', color: '#64748B' }}>
+                    <td className="mono-num" style={{ fontSize: '12px', color: '#64748B' }}>
                       {tx.externalReference || '—'}
                     </td>
                     <td>

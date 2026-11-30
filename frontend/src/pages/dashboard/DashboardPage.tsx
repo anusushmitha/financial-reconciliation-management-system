@@ -236,20 +236,20 @@ export const DashboardPage: React.FC = () => {
                 <AreaChart data={trends.items} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <defs>
                     <linearGradient id="colorMatched" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#16A34A" stopOpacity={0.3}/>
-                      <stop offset="95%" stopColor="#16A34A" stopOpacity={0}/>
+                      <stop offset="5%" stopColor="#15803D" stopOpacity={0.28}/>
+                      <stop offset="95%" stopColor="#15803D" stopOpacity={0}/>
                     </linearGradient>
                     <linearGradient id="colorExceptions" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#DC2626" stopOpacity={0.3}/>
-                      <stop offset="95%" stopColor="#DC2626" stopOpacity={0}/>
+                      <stop offset="5%" stopColor="#B91C1C" stopOpacity={0.26}/>
+                      <stop offset="95%" stopColor="#B91C1C" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
-                  <XAxis dataKey="period" stroke="#94A3B8" fontSize={11} tickLine={false} />
-                  <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} />
-                  <Tooltip contentStyle={{ backgroundColor: '#0F172A', color: '#FFFFFF', borderRadius: '8px', border: 'none', fontSize: '12px' }} />
-                  <Area type="monotone" dataKey="matched" name="Matched" stroke="#16A34A" strokeWidth={2} fillOpacity={1} fill="url(#colorMatched)" />
-                  <Area type="monotone" dataKey="exceptions" name="Exceptions" stroke="#DC2626" strokeWidth={2} fillOpacity={1} fill="url(#colorExceptions)" />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EAECF0" />
+                  <XAxis dataKey="period" stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip contentStyle={{ backgroundColor: '#0B0F19', color: '#FFFFFF', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.12)', fontSize: '12px', fontFamily: 'var(--font-mono)' }} />
+                  <Area type="monotone" dataKey="matched" name="Matched" stroke="#15803D" strokeWidth={2.2} fillOpacity={1} fill="url(#colorMatched)" />
+                  <Area type="monotone" dataKey="exceptions" name="Exceptions" stroke="#B91C1C" strokeWidth={2.2} fillOpacity={1} fill="url(#colorExceptions)" />
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
@@ -275,18 +275,18 @@ export const DashboardPage: React.FC = () => {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={[
-                    { name: 'Matched', count: summary.matchedTransactions, fill: '#16A34A' },
-                    { name: 'Open Exceptions', count: summary.openExceptions, fill: '#DC2626' },
-                    { name: 'Resolved', count: summary.resolvedExceptions, fill: '#2563EB' },
+                    { name: 'Matched', count: summary.matchedTransactions, fill: '#15803D' },
+                    { name: 'Open Exceptions', count: summary.openExceptions, fill: '#B91C1C' },
+                    { name: 'Resolved', count: summary.resolvedExceptions, fill: '#1D4ED8' },
                   ]}
                   layout="vertical"
                   margin={{ top: 10, right: 20, left: 20, bottom: 0 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#E2E8F0" />
-                  <XAxis type="number" stroke="#94A3B8" fontSize={11} tickLine={false} />
-                  <YAxis dataKey="name" type="category" stroke="#64748B" fontSize={11} tickLine={false} width={100} />
-                  <Tooltip contentStyle={{ backgroundColor: '#0F172A', color: '#FFFFFF', borderRadius: '8px', border: 'none', fontSize: '12px' }} />
-                  <Bar dataKey="count" radius={[0, 4, 4, 0]} />
+                  <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#EAECF0" />
+                  <XAxis type="number" stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis dataKey="name" type="category" stroke="#475569" fontSize={11} tickLine={false} axisLine={false} width={105} />
+                  <Tooltip contentStyle={{ backgroundColor: '#0B0F19', color: '#FFFFFF', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.12)', fontSize: '12px', fontFamily: 'var(--font-mono)' }} />
+                  <Bar dataKey="count" radius={[0, 6, 6, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
@@ -299,7 +299,7 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {/* Recent Exceptions Table */}
-      <div className="card">
+      <div className="card card-flush">
         <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
             <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--text-main)', margin: 0 }}>
@@ -342,7 +342,7 @@ export const DashboardPage: React.FC = () => {
               <tbody>
                 {recentExceptions.map((ex) => (
                   <tr key={ex.id} style={{ cursor: 'pointer' }} onClick={() => navigate(`/exceptions/${ex.id}`)}>
-                    <td style={{ fontFamily: 'monospace', fontWeight: 600, color: 'var(--primary)' }}>
+                    <td className="mono-num" style={{ fontWeight: 600, color: 'var(--primary)', fontSize: '13px' }}>
                       {ex.id.slice(0, 8)}...
                     </td>
                     <td>
@@ -351,7 +351,7 @@ export const DashboardPage: React.FC = () => {
                     <td>
                       <SeverityBadge severity={ex.severity} size="sm" />
                     </td>
-                    <td style={{ fontWeight: 600 }}>
+                    <td className="mono-num" style={{ fontWeight: 600, fontSize: '13px' }}>
                       {ex.discrepancyAmount !== undefined && ex.discrepancyAmount !== null
                         ? `${ex.currency} ${Number(ex.discrepancyAmount).toFixed(2)}`
                         : 'N/A'}
@@ -362,7 +362,7 @@ export const DashboardPage: React.FC = () => {
                     <td style={{ fontSize: '13px', color: '#64748B' }}>
                       {ex.assignedTo ? ex.assignedTo.fullName : 'Unassigned'}
                     </td>
-                    <td style={{ fontSize: '13px', color: '#64748B' }}>
+                    <td className="mono-num" style={{ fontSize: '12px', color: '#64748B' }}>
                       {new Date(ex.createdAt).toLocaleString()}
                     </td>
                     <td style={{ textAlign: 'right' }}>

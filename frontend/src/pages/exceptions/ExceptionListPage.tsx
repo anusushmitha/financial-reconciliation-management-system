@@ -542,7 +542,7 @@ export const ExceptionListPage: React.FC = () => {
       )}
 
       {/* Exception Table */}
-      <div className="card">
+      <div className="card card-flush">
         {loading ? (
           <div style={{ padding: '20px' }}>
             <LoadingSkeleton rows={8} height="44px" />
@@ -608,7 +608,7 @@ export const ExceptionListPage: React.FC = () => {
                           style={{ cursor: 'pointer' }}
                         />
                       </td>
-                      <td style={{ fontFamily: 'monospace', fontWeight: 600, color: 'var(--primary)' }}>
+                      <td className="mono-num" style={{ fontWeight: 600, color: 'var(--primary)', fontSize: '13px' }}>
                         {ex.id.slice(0, 8)}...
                       </td>
                       <td>
@@ -617,7 +617,7 @@ export const ExceptionListPage: React.FC = () => {
                       <td>
                         <SeverityBadge severity={ex.severity} size="sm" />
                       </td>
-                      <td style={{ fontWeight: 600 }}>
+                      <td className="mono-num" style={{ fontWeight: 600, fontSize: '13px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                           <span>
                             {ex.discrepancyAmount !== undefined && ex.discrepancyAmount !== null

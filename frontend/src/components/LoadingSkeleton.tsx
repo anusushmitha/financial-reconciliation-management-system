@@ -9,11 +9,10 @@ export const LoadingSkeleton: React.FC<{ rows?: number; height?: string }> = ({
       {Array.from({ length: rows }).map((_, idx) => (
         <div
           key={idx}
+          className="skeleton-shimmer"
           style={{
             height,
-            backgroundColor: '#F1F5F9',
-            borderRadius: '6px',
-            animation: 'pulse 1.5s ease-in-out infinite',
+            borderRadius: '8px',
           }}
         />
       ))}

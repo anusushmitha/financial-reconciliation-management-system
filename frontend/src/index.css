@@ -247,7 +247,40 @@ tr:last-child td {
 }
 
 tr:hover td {
-  background-color: #F9FAFB;
+  background-color: #F8FAFC;
+}
+
+tbody tr[style*="cursor: pointer"]:hover td {
+  background-color: #F3F6FA;
+}
+
+/* Sidebar Institutional Navigation */
+.sidebar-link {
+  border-left: 2px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+
+.sidebar-link:hover {
+  background-color: var(--sidebar-hover) !important;
+  color: #F8FAFC !important;
+}
+
+.sidebar-link.active {
+  background: linear-gradient(90deg, rgba(29, 78, 216, 0.24) 0%, rgba(29, 78, 216, 0.08) 100%) !important;
+  border-left-color: #3B82F6 !important;
+  color: #FFFFFF !important;
+}
+
+/* Shimmer Skeleton */
+@keyframes lendguard-shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
+  background-size: 800px 100%;
+  animation: lendguard-shimmer 1.4s infinite linear;
 }
 
 /* Refined Institutional Scrollbars */

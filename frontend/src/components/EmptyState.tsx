@@ -31,8 +31,10 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
         style={{
           width: '56px',
           height: '56px',
-          borderRadius: '50%',
-          backgroundColor: '#F1F5F9',
+          borderRadius: '14px',
+          backgroundColor: '#F8FAFC',
+          border: '1px solid var(--border)',
+          boxShadow: 'var(--shadow-card)',
           color: '#64748B',
           display: 'flex',
           alignItems: 'center',
@@ -40,7 +42,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
           marginBottom: '16px',
         }}
       >
-        <Icon size={28} />
+        <Icon size={26} />
       </div>
       <h4 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--text-main)', margin: '0 0 6px' }}>
         {title}

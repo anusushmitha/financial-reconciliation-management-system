@@ -127,21 +127,25 @@ export const Sidebar: React.FC = () => {
 
       {/* Navigation List */}
       <nav style={{ flex: 1, padding: '16px 12px', display: 'flex', flexDirection: 'column', gap: '4px', overflowY: 'auto' }}>
+        {!collapsed && (
+          <div style={{ margin: '4px 12px 6px', fontSize: '10px', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.07em' }}>
+            Core Ledger
+          </div>
+        )}
         <NavLink
           to="/dashboard"
-          style={({ isActive }) => ({
+          className={({ isActive }) => (isActive ? 'sidebar-link active' : 'sidebar-link')}
+          style={{
             display: 'flex',
             alignItems: 'center',
             gap: '12px',
             padding: '10px 14px',
             borderRadius: '8px',
-            color: isActive ? '#FFFFFF' : '#94A3B8',
-            backgroundColor: isActive ? 'var(--primary)' : 'transparent',
+            color: '#94A3B8',
             textDecoration: 'none',
             fontSize: '14px',
             fontWeight: 500,
-            transition: 'all 0.15s ease'
-          })}
+          }}
         >
           <LayoutDashboard size={18} />
           <span>Dashboard</span>
@@ -149,18 +153,18 @@ export const Sidebar: React.FC = () => {
 
         <NavLink
           to="/transactions"
-          style={({ isActive }) => ({
+          className={({ isActive }) => (isActive ? 'sidebar-link active' : 'sidebar-link')}
+          style={{
             display: 'flex',
             alignItems: 'center',
             gap: '12px',
             padding: '10px 14px',
             borderRadius: '8px',
-            color: isActive ? '#FFFFFF' : '#94A3B8',
-            backgroundColor: isActive ? 'var(--primary)' : 'transparent',
+            color: '#94A3B8',
             textDecoration: 'none',
             fontSize: '14px',
             fontWeight: 500,
-          })}
+          }}
         >
           <ArrowLeftRight size={18} />
           <span>Transactions</span>
@@ -168,37 +172,43 @@ export const Sidebar: React.FC = () => {
 
         <NavLink
           to="/imports"
-          style={({ isActive }) => ({
+          className={({ isActive }) => (isActive ? 'sidebar-link active' : 'sidebar-link')}
+          style={{
             display: 'flex',
             alignItems: 'center',
             gap: '12px',
             padding: '10px 14px',
             borderRadius: '8px',
-            color: isActive ? '#FFFFFF' : '#94A3B8',
-            backgroundColor: isActive ? 'var(--primary)' : 'transparent',
+            color: '#94A3B8',
             textDecoration: 'none',
             fontSize: '14px',
             fontWeight: 500,
-          })}
+          }}
         >
           <UploadCloud size={18} />
           <span>Imports</span>
         </NavLink>
 
+        {!collapsed && (
+          <div style={{ margin: '14px 12px 6px', fontSize: '10px', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.07em' }}>
+            Reconciliation &amp; AI
+          </div>
+        )}
+
         <NavLink
           to="/reconciliation-runs"
-          style={({ isActive }) => ({
+          className={({ isActive }) => (isActive ? 'sidebar-link active' : 'sidebar-link')}
+          style={{
             display: 'flex',
             alignItems: 'center',
             gap: '12px',
             padding: '10px 14px',
             borderRadius: '8px',
-            color: isActive ? '#FFFFFF' : '#94A3B8',
-            backgroundColor: isActive ? 'var(--primary)' : 'transparent',
+            color: '#94A3B8',
             textDecoration: 'none',
             fontSize: '14px',
             fontWeight: 500,
-          })}
+          }}
         >
           <Layers size={18} />
           <span>Reconciliation</span>
@@ -206,18 +216,18 @@ export const Sidebar: React.FC = () => {
 
         <NavLink
           to="/exceptions"
-          style={({ isActive }) => ({
+          className={({ isActive }) => (isActive ? 'sidebar-link active' : 'sidebar-link')}
+          style={{
             display: 'flex',
             alignItems: 'center',
             gap: '12px',
             padding: '10px 14px',
             borderRadius: '8px',
-            color: isActive ? '#FFFFFF' : '#94A3B8',
-            backgroundColor: isActive ? 'var(--primary)' : 'transparent',
+            color: '#94A3B8',
             textDecoration: 'none',
             fontSize: '14px',
             fontWeight: 500,
-          })}
+          }}
         >
           <AlertTriangle size={18} />
           <span>Exceptions</span>
@@ -225,18 +235,18 @@ export const Sidebar: React.FC = () => {
 
         <NavLink
           to="/reports"
-          style={({ isActive }) => ({
+          className={({ isActive }) => (isActive ? 'sidebar-link active' : 'sidebar-link')}
+          style={{
             display: 'flex',
             alignItems: 'center',
             gap: '12px',
             padding: '10px 14px',
             borderRadius: '8px',
-            color: isActive ? '#FFFFFF' : '#94A3B8',
-            backgroundColor: isActive ? 'var(--primary)' : 'transparent',
+            color: '#94A3B8',
             textDecoration: 'none',
             fontSize: '14px',
             fontWeight: 500,
-          })}
+          }}
         >
           <BarChart3 size={18} />
           <span>Reports</span>

@@ -519,7 +519,7 @@ export const ImportsPage: React.FC = () => {
                       style={{ cursor: 'pointer' }}
                       onClick={() => navigate(`/imports/${b.id}/validation`)}
                     >
-                      <td style={{ fontFamily: 'monospace', fontWeight: 600, color: 'var(--primary)' }}>
+                      <td className="mono-num" style={{ fontWeight: 600, color: 'var(--primary)', fontSize: '13px' }}>
                         <DecryptedText text={b.batchReference} speed={25} />
                       </td>
                       <td>

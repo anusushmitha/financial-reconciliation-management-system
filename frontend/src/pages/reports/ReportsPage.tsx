@@ -193,24 +193,24 @@ export const ReportsPage: React.FC = () => {
 
             {reconReport && (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '16px', alignItems: 'center' }}>
-                <div style={{ padding: '16px', backgroundColor: '#F8FAFC', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-                  <span style={{ fontSize: '12px', color: '#64748B', display: 'block', marginBottom: '4px' }}>Total Runs Evaluated</span>
-                  <span style={{ fontSize: '24px', fontWeight: 700, color: '#1E293B', display: 'block' }}>
+                <div style={{ padding: '16px', backgroundColor: '#F8FAFC', borderRadius: '10px', border: '1px solid var(--border)' }}>
+                  <span style={{ fontSize: '11px', color: '#64748B', display: 'block', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>Total Runs Evaluated</span>
+                  <span className="mono-num" style={{ fontSize: '26px', fontWeight: 700, color: '#0F172A', display: 'block' }}>
                     <AnimatedCounter end={reconReport.totals.runs} />
                   </span>
                 </div>
 
-                <div style={{ padding: '16px', backgroundColor: '#F0FDF4', borderRadius: '8px', border: '1px solid #BBF7D0' }}>
-                  <span style={{ fontSize: '12px', color: '#166534', display: 'block', marginBottom: '4px' }}>Matched Transactions</span>
-                  <span style={{ fontSize: '24px', fontWeight: 700, color: '#16A34A', display: 'block' }}>
+                <div style={{ padding: '16px', backgroundColor: '#F0FDF4', borderRadius: '10px', border: '1px solid #BBF7D0' }}>
+                  <span style={{ fontSize: '11px', color: '#166534', display: 'block', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>Matched Transactions</span>
+                  <span className="mono-num" style={{ fontSize: '26px', fontWeight: 700, color: '#15803D', display: 'block' }}>
                     <AnimatedCounter end={reconReport.totals.matchedTransactions ?? reconReport.totals.matched} />
                   </span>
-                  <span style={{ fontSize: '11px', color: '#15803D' }}>{reconReport.totals.matched} match groups</span>
+                  <span className="mono-num" style={{ fontSize: '11px', color: '#15803D' }}>{reconReport.totals.matched} match groups</span>
                 </div>
 
-                <div style={{ padding: '16px', backgroundColor: '#FEF2F2', borderRadius: '8px', border: '1px solid #FECACA' }}>
-                  <span style={{ fontSize: '12px', color: '#991B1B', display: 'block', marginBottom: '4px' }}>Discrepancies Flagged</span>
-                  <span style={{ fontSize: '24px', fontWeight: 700, color: '#DC2626', display: 'block' }}>
+                <div style={{ padding: '16px', backgroundColor: '#FEF2F2', borderRadius: '10px', border: '1px solid #FECACA' }}>
+                  <span style={{ fontSize: '11px', color: '#991B1B', display: 'block', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>Discrepancies Flagged</span>
+                  <span className="mono-num" style={{ fontSize: '26px', fontWeight: 700, color: '#B91C1C', display: 'block' }}>
                     <AnimatedCounter end={reconReport.totals.exceptions} />
                   </span>
                 </div>
@@ -236,11 +236,11 @@ export const ReportsPage: React.FC = () => {
               <div style={{ width: '100%', height: '300px' }}>
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={exReport.byType} margin={{ top: 10, right: 10, left: -20, bottom: 20 }}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
-                    <XAxis dataKey="type" stroke="#64748B" fontSize={11} angle={-15} textAnchor="end" />
-                    <YAxis stroke="#64748B" fontSize={11} />
-                    <Tooltip contentStyle={{ backgroundColor: '#0F172A', color: '#FFFFFF', borderRadius: '8px', border: 'none', fontSize: '12px' }} />
-                    <Bar dataKey="count" fill="var(--primary)" radius={[4, 4, 0, 0]} />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EAECF0" />
+                    <XAxis dataKey="type" stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} angle={-15} textAnchor="end" />
+                    <YAxis stroke="#64748B" fontSize={11} tickLine={false} axisLine={false} />
+                    <Tooltip contentStyle={{ backgroundColor: '#0B0F19', color: '#FFFFFF', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.12)', fontSize: '12px', fontFamily: 'var(--font-mono)' }} />
+                    <Bar dataKey="count" fill="var(--primary)" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

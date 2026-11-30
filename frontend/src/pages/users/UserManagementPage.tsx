@@ -157,7 +157,7 @@ export const UserManagementPage: React.FC = () => {
       )}
 
       {/* Users Table */}
-      <div className="card">
+      <div className="card card-flush">
         <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border)' }}>
           <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-main)' }}>
             System Users ({users.length})
@@ -200,7 +200,7 @@ export const UserManagementPage: React.FC = () => {
                     <td>
                       <StatusBadge status={u.isActive ? 'ACTIVE' : 'INACTIVE'} size="sm" />
                     </td>
-                    <td style={{ fontSize: '12px', color: '#64748B' }}>
+                    <td className="mono-num" style={{ fontSize: '12px', color: '#64748B' }}>
                       {new Date(u.createdAt).toLocaleDateString()}
                     </td>
                     <td style={{ textAlign: 'right' }}>
@@ -220,7 +220,7 @@ export const UserManagementPage: React.FC = () => {
                             style={{
                               padding: '4px 8px',
                               fontSize: '12px',
-                              color: u.isActive ? '#DC2626' : '#16A34A',
+                              color: u.isActive ? '#B91C1C' : '#15803D',
                               borderColor: u.isActive ? '#FECACA' : '#BBF7D0',
                             }}
                             onClick={() => handleToggleActive(u)}

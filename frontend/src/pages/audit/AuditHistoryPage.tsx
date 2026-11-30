@@ -171,21 +171,21 @@ export const AuditHistoryPage: React.FC = () => {
               <tbody>
                 {logs.map((log) => (
                   <tr key={log.id}>
-                    <td style={{ fontSize: '12px', color: '#64748B', whiteSpace: 'nowrap' }}>
+                    <td className="mono-num" style={{ fontSize: '12px', color: '#64748B', whiteSpace: 'nowrap' }}>
                       {new Date(log.createdAt).toLocaleString()}
                     </td>
                     <td style={{ fontWeight: 600, fontSize: '13px' }}>
                       {log.actorName || 'System Service'}
                     </td>
                     <td>
-                      <span style={{ backgroundColor: '#F1F5F9', color: '#334155', padding: '3px 8px', borderRadius: '4px', fontSize: '11px', fontFamily: 'monospace', fontWeight: 600 }}>
+                      <span className="mono-num" style={{ backgroundColor: '#F1F5F9', color: '#334155', padding: '3px 8px', borderRadius: '5px', fontSize: '11px', fontWeight: 600 }}>
                         {log.action}
                       </span>
                     </td>
                     <td style={{ fontSize: '13px', color: 'var(--text-main)' }}>
                       {log.entityType}
                     </td>
-                    <td style={{ fontFamily: 'monospace', fontSize: '12px', color: '#64748B' }}>
+                    <td className="mono-num" style={{ fontSize: '12px', color: '#64748B' }}>
                       {log.entityId ? (
                         <DecryptedText text={`${log.entityId.slice(0, 10)}...`} speed={25} />
                       ) : (

@@ -182,22 +182,22 @@ export const ReconciliationListPage: React.FC = () => {
                     style={{ cursor: 'pointer' }}
                     onClick={() => navigate(`/reconciliation-runs/${r.id}`)}
                   >
-                    <td style={{ fontFamily: 'monospace', fontWeight: 600, color: 'var(--primary)' }}>
+                    <td className="mono-num" style={{ fontWeight: 600, color: 'var(--primary)', fontSize: '13px' }}>
                       <DecryptedText text={r.id.slice(0, 8)} speed={25} />
                     </td>
                     <td>
                       <StatusBadge status={r.status} size="sm" />
                     </td>
-                    <td style={{ color: '#16A34A', fontWeight: 600 }}>
+                    <td className="mono-num" style={{ color: '#15803D', fontWeight: 600, fontSize: '13px' }}>
                       <AnimatedCounter value={r.matchedCount} />
                     </td>
-                    <td style={{ color: r.exceptionCount > 0 ? '#DC2626' : '#64748B', fontWeight: 600 }}>
+                    <td className="mono-num" style={{ color: r.exceptionCount > 0 ? '#B91C1C' : '#64748B', fontWeight: 600, fontSize: '13px' }}>
                       <AnimatedCounter value={r.exceptionCount} />
                     </td>
-                    <td style={{ fontSize: '13px', color: '#64748B' }}>
+                    <td className="mono-num" style={{ fontSize: '12px', color: '#64748B' }}>
                       {new Date(r.startedAt).toLocaleString()}
                     </td>
-                    <td style={{ fontSize: '13px', color: '#64748B' }}>
+                    <td className="mono-num" style={{ fontSize: '12px', color: '#64748B' }}>
                       {r.completedAt ? new Date(r.completedAt).toLocaleString() : 'In Progress'}
                     </td>
                     <td style={{ textAlign: 'right' }}>

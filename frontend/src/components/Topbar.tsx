@@ -156,34 +156,6 @@ export const Topbar: React.FC<TopbarProps> = ({
           </kbd>
         </button>
 
-        {/* Astryx Table Density Switcher */}
-        {onToggleDensity && (
-          <button
-            type="button"
-            onClick={onToggleDensity}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '5px',
-              height: '32px',
-              padding: '0 10px',
-              borderRadius: '8px',
-              border: isCompact ? '1px solid var(--primary)' : '1px solid var(--border)',
-              backgroundColor: isCompact ? 'rgba(29, 78, 216, 0.08)' : '#FFFFFF',
-              color: isCompact ? 'var(--primary)' : '#475569',
-              fontSize: '12px',
-              fontWeight: 600,
-              whiteSpace: 'nowrap',
-              flexShrink: 0,
-              cursor: 'pointer',
-            }}
-            title={isCompact ? 'Current: Compact Mode (Dense rows). Click for Comfortable.' : 'Current: Comfortable Mode. Click for Compact.'}
-          >
-            <Sliders size={13} style={{ flexShrink: 0 }} />
-            <span>{isCompact ? 'Compact' : 'Normal'}</span>
-          </button>
-        )}
-
         {/* Live Telemetry Cluster Readiness Indicator */}
         {(() => {
           const isOnline = clusterStatus.status === 'Healthy';
@@ -406,49 +378,6 @@ export const Topbar: React.FC<TopbarProps> = ({
           <RotateCcw size={13} style={{ flexShrink: 0, transform: resetting ? 'rotate(180deg)' : 'none', transition: 'transform 0.5s ease' }} />
           <span>{resetting ? 'Resetting...' : 'Re-Seed Demo'}</span>
         </button>
-
-        {/* Quick Demo Persona Switcher */}
-        <select
-          onChange={async (e) => {
-            const val = e.target.value;
-            if (!val) return;
-            try {
-              if (val === 'admin') {
-                await login('staging.admin@lendguard.internal', 'StagingAdmin_Secure2026!');
-              } else if (val === 'op_analyst') {
-                await login('staging.analyst@lendguard.internal', 'StagingAnalyst_Secure2026!');
-              } else if (val === 'anu') {
-                await login('sanushusmitha@gmail.com', 'Analyst123!');
-              }
-              window.location.reload();
-            } catch (err) {
-              console.error('Failed to switch persona', err);
-            }
-          }}
-          value=""
-          style={{
-            height: '32px',
-            maxWidth: '86px',
-            fontSize: '11.5px',
-            fontWeight: 600,
-            padding: '0 6px',
-            borderRadius: '8px',
-            border: '1px solid var(--border)',
-            backgroundColor: '#F8FAFC',
-            color: '#334155',
-            whiteSpace: 'nowrap',
-            flexShrink: 0,
-            cursor: 'pointer',
-          }}
-          title="Switch Active Persona Instantly"
-        >
-          <option value="" disabled>
-            Persona
-          </option>
-          <option value="admin">Admin (Full Control)</option>
-          <option value="op_analyst">Operational Analyst</option>
-          <option value="anu">Anu Sushmitha (Analyst)</option>
-        </select>
 
         <div style={{ width: '1px', height: '20px', backgroundColor: 'var(--border)', flexShrink: 0 }} />
 

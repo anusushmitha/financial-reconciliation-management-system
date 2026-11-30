@@ -328,8 +328,8 @@ export const ExceptionDetailPage: React.FC = () => {
           </div>
 
           <div style={{ textAlign: 'right' }}>
-            <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Discrepancy Amount</span>
-            <div style={{ fontSize: '24px', fontWeight: 700, color: '#DC2626' }}>
+            <span style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>Discrepancy Amount</span>
+            <div className="mono-num" style={{ fontSize: '26px', fontWeight: 700, color: '#B91C1C', letterSpacing: '-0.02em' }}>
               {exception.discrepancyAmount !== undefined && exception.discrepancyAmount !== null
                 ? `${exception.currency} ${Number(exception.discrepancyAmount).toFixed(2)}`
                 : 'N/A'}
@@ -338,33 +338,33 @@ export const ExceptionDetailPage: React.FC = () => {
         </div>
 
         {/* Facts summary */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px' }}>
-          <div style={{ padding: '12px 16px', backgroundColor: '#F8FAFC', borderRadius: '8px' }}>
-            <span style={{ fontSize: '12px', color: '#64748B', display: 'block', marginBottom: '2px' }}>Expected Amount</span>
-            <span style={{ fontSize: '15px', fontWeight: 600 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '14px' }}>
+          <div style={{ padding: '12px 16px', backgroundColor: '#F8FAFC', borderRadius: '10px', border: '1px solid var(--border-light)' }}>
+            <span style={{ fontSize: '11px', color: '#64748B', display: 'block', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>Expected Amount</span>
+            <span className="mono-num" style={{ fontSize: '15px', fontWeight: 600 }}>
               {exception.expectedAmount !== undefined && exception.expectedAmount !== null
                 ? `${exception.currency} ${Number(exception.expectedAmount).toFixed(2)}`
                 : '—'}
             </span>
           </div>
 
-          <div style={{ padding: '12px 16px', backgroundColor: '#F8FAFC', borderRadius: '8px' }}>
-            <span style={{ fontSize: '12px', color: '#64748B', display: 'block', marginBottom: '2px' }}>Actual Received</span>
-            <span style={{ fontSize: '15px', fontWeight: 600 }}>
+          <div style={{ padding: '12px 16px', backgroundColor: '#F8FAFC', borderRadius: '10px', border: '1px solid var(--border-light)' }}>
+            <span style={{ fontSize: '11px', color: '#64748B', display: 'block', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>Actual Received</span>
+            <span className="mono-num" style={{ fontSize: '15px', fontWeight: 600 }}>
               {exception.actualAmount !== undefined && exception.actualAmount !== null
                 ? `${exception.currency} ${Number(exception.actualAmount).toFixed(2)}`
                 : '—'}
             </span>
           </div>
 
-          <div style={{ padding: '12px 16px', backgroundColor: '#F8FAFC', borderRadius: '8px' }}>
-            <span style={{ fontSize: '12px', color: '#64748B', display: 'block', marginBottom: '2px' }}>Currency</span>
-            <span style={{ fontSize: '15px', fontWeight: 600 }}>{exception.currency}</span>
+          <div style={{ padding: '12px 16px', backgroundColor: '#F8FAFC', borderRadius: '10px', border: '1px solid var(--border-light)' }}>
+            <span style={{ fontSize: '11px', color: '#64748B', display: 'block', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>Currency</span>
+            <span className="mono-num" style={{ fontSize: '15px', fontWeight: 600 }}>{exception.currency}</span>
           </div>
 
-          <div style={{ padding: '12px 16px', backgroundColor: '#F8FAFC', borderRadius: '8px' }}>
-            <span style={{ fontSize: '12px', color: '#64748B', display: 'block', marginBottom: '2px' }}>Resolution State</span>
-            <span style={{ fontSize: '15px', fontWeight: 600, color: isResolved ? '#16A34A' : '#DC2626' }}>
+          <div style={{ padding: '12px 16px', backgroundColor: '#F8FAFC', borderRadius: '10px', border: '1px solid var(--border-light)' }}>
+            <span style={{ fontSize: '11px', color: '#64748B', display: 'block', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>Resolution State</span>
+            <span style={{ fontSize: '14px', fontWeight: 600, color: isResolved ? '#15803D' : '#B91C1C' }}>
               {isResolved ? 'Resolved by Reviewer' : 'Awaiting Investigation'}
             </span>
           </div>

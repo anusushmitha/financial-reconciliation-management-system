@@ -91,51 +91,54 @@ export const Topbar: React.FC<TopbarProps> = ({
       <header
       style={{
         height: '64px',
-        backgroundColor: 'rgba(255, 255, 255, 0.92)',
+        backgroundColor: 'rgba(255, 255, 255, 0.94)',
         backdropFilter: 'blur(8px)',
         borderBottom: '1px solid var(--border)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '0 28px',
+        gap: '16px',
+        padding: '0 24px',
         position: 'sticky',
         top: 0,
         zIndex: 50,
       }}
     >
-      <div>
-        <h2 style={{ fontSize: '17px', fontWeight: 700, color: 'var(--text-primary)', margin: 0, letterSpacing: '-0.02em' }}>
+      <div style={{ minWidth: '180px', flex: '1 1 200px', overflow: 'hidden' }}>
+        <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-primary)', margin: 0, letterSpacing: '-0.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {title}
         </h2>
         {subtitle && (
-          <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '1px 0 0' }}>
+          <p style={{ fontSize: '11.5px', color: 'var(--text-muted)', margin: '1px 0 0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {subtitle}
           </p>
         )}
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
         {/* Astryx Omnibar Quick Search Trigger */}
         <button
           type="button"
           onClick={onOpenCommandPalette}
           style={{
-            display: 'flex',
+            display: 'inline-flex',
             alignItems: 'center',
-            gap: '8px',
-            padding: '6px 12px',
+            gap: '6px',
+            height: '32px',
+            padding: '0 8px',
             borderRadius: '8px',
-            border: '1px solid #E2E8F0',
+            border: '1px solid var(--border)',
             backgroundColor: '#F8FAFC',
             color: '#64748B',
             fontSize: '12px',
+            whiteSpace: 'nowrap',
+            flexShrink: 0,
             cursor: 'pointer',
             transition: 'all 0.15s ease',
           }}
           title="Open Command Palette (Ctrl+K)"
         >
-          <Search size={14} style={{ color: 'var(--primary)' }} />
-          <span style={{ fontWeight: 500 }}>Search or jump to...</span>
+          <Search size={13} style={{ color: 'var(--primary)', flexShrink: 0 }} />
           <kbd
             className="mono-num"
             style={{
@@ -146,6 +149,7 @@ export const Topbar: React.FC<TopbarProps> = ({
               border: '1px solid #CBD5E1',
               color: '#475569',
               fontWeight: 600,
+              whiteSpace: 'nowrap',
             }}
           >
             Ctrl K
@@ -158,22 +162,25 @@ export const Topbar: React.FC<TopbarProps> = ({
             type="button"
             onClick={onToggleDensity}
             style={{
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
-              gap: '6px',
-              padding: '6px 10px',
+              gap: '5px',
+              height: '32px',
+              padding: '0 10px',
               borderRadius: '8px',
-              border: isCompact ? '1px solid var(--primary)' : '1px solid #E2E8F0',
-              backgroundColor: isCompact ? 'rgba(37, 99, 235, 0.08)' : '#FFFFFF',
-              color: isCompact ? 'var(--primary)' : '#64748B',
+              border: isCompact ? '1px solid var(--primary)' : '1px solid var(--border)',
+              backgroundColor: isCompact ? 'rgba(29, 78, 216, 0.08)' : '#FFFFFF',
+              color: isCompact ? 'var(--primary)' : '#475569',
               fontSize: '12px',
               fontWeight: 600,
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
               cursor: 'pointer',
             }}
             title={isCompact ? 'Current: Compact Mode (Dense rows). Click for Comfortable.' : 'Current: Comfortable Mode. Click for Compact.'}
           >
-            <Sliders size={13} />
-            <span>{isCompact ? 'Density: Compact' : 'Density: Normal'}</span>
+            <Sliders size={13} style={{ flexShrink: 0 }} />
+            <span>{isCompact ? 'Compact' : 'Normal'}</span>
           </button>
         )}
 
@@ -193,28 +200,33 @@ export const Topbar: React.FC<TopbarProps> = ({
 
           return (
             <div
+              className="mono-num"
               style={{
-                display: 'flex',
+                display: 'inline-flex',
                 alignItems: 'center',
-                gap: '8px',
+                gap: '7px',
+                height: '32px',
                 backgroundColor: bg,
-                padding: '5px 12px',
-                borderRadius: '20px',
+                padding: '0 11px',
+                borderRadius: '9999px',
                 border: `1px solid ${border}`,
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
               }}
               title="Live Postgres + FastAPI AI Microservice Health Ping"
             >
               <span
                 style={{
-                  width: '8px',
-                  height: '8px',
+                  width: '7px',
+                  height: '7px',
                   borderRadius: '50%',
                   backgroundColor: dot,
                   display: 'inline-block',
+                  flexShrink: 0,
                   boxShadow: `0 0 8px ${dot}`,
                 }}
               />
-              <span style={{ fontSize: '12px', fontWeight: 700, color: fg, letterSpacing: '0.02em' }}>
+              <span style={{ fontSize: '11px', fontWeight: 700, color: fg, letterSpacing: '0.01em', whiteSpace: 'nowrap' }}>
                 <ShinyText text={label} speed={3} />
               </span>
             </div>
@@ -345,22 +357,25 @@ export const Topbar: React.FC<TopbarProps> = ({
           type="button"
           onClick={() => setShowTour(true)}
           style={{
-            display: 'flex',
+            display: 'inline-flex',
             alignItems: 'center',
-            gap: '6px',
-            padding: '6px 11px',
+            gap: '5px',
+            height: '32px',
+            padding: '0 10px',
             borderRadius: '8px',
-            border: '1px solid #CBD5E1',
+            border: '1px solid var(--border)',
             backgroundColor: '#FFFFFF',
             color: '#1E293B',
             fontSize: '12px',
             fontWeight: 600,
+            whiteSpace: 'nowrap',
+            flexShrink: 0,
             cursor: 'pointer',
             transition: 'all 0.15s ease',
           }}
           title="Open Architecture & Feature Walkthrough Tour"
         >
-          <Compass size={14} style={{ color: 'var(--primary)' }} />
+          <Compass size={13} style={{ color: 'var(--primary)', flexShrink: 0 }} />
           <span>Showcase Tour</span>
         </button>
 
@@ -370,22 +385,25 @@ export const Topbar: React.FC<TopbarProps> = ({
           onClick={() => setShowConfirmReset(true)}
           disabled={resetting}
           style={{
-            display: 'flex',
+            display: 'inline-flex',
             alignItems: 'center',
-            gap: '6px',
-            padding: '6px 11px',
+            gap: '5px',
+            height: '32px',
+            padding: '0 10px',
             borderRadius: '8px',
-            border: '1px solid #FCD34D',
-            backgroundColor: '#FEF3C7',
-            color: '#92400E',
+            border: '1px solid #FDE68A',
+            backgroundColor: '#FFFBEB',
+            color: '#B45309',
             fontSize: '12px',
             fontWeight: 600,
+            whiteSpace: 'nowrap',
+            flexShrink: 0,
             cursor: resetting ? 'not-allowed' : 'pointer',
             transition: 'all 0.15s ease',
           }}
           title="Reset database to curated flagship exceptions and assignments"
         >
-          <RotateCcw size={13} style={{ transform: resetting ? 'rotate(180deg)' : 'none', transition: 'transform 0.5s ease' }} />
+          <RotateCcw size={13} style={{ flexShrink: 0, transform: resetting ? 'rotate(180deg)' : 'none', transition: 'transform 0.5s ease' }} />
           <span>{resetting ? 'Resetting...' : 'Re-Seed Demo'}</span>
         </button>
 
@@ -409,58 +427,66 @@ export const Topbar: React.FC<TopbarProps> = ({
           }}
           value=""
           style={{
-            fontSize: '11px',
+            height: '32px',
+            maxWidth: '86px',
+            fontSize: '11.5px',
             fontWeight: 600,
-            padding: '5px 8px',
-            borderRadius: '6px',
-            border: '1px solid #CBD5E1',
+            padding: '0 6px',
+            borderRadius: '8px',
+            border: '1px solid var(--border)',
             backgroundColor: '#F8FAFC',
             color: '#334155',
+            whiteSpace: 'nowrap',
+            flexShrink: 0,
             cursor: 'pointer',
           }}
           title="Switch Active Persona Instantly"
         >
           <option value="" disabled>
-            ⚡ Switch Persona
+            Persona
           </option>
           <option value="admin">Admin (Full Control)</option>
           <option value="op_analyst">Operational Analyst</option>
           <option value="anu">Anu Sushmitha (Analyst)</option>
         </select>
 
+        <div style={{ width: '1px', height: '20px', backgroundColor: 'var(--border)', flexShrink: 0 }} />
+
         {/* User Card */}
         {user && (
           <div
             onClick={() => navigate('/profile')}
             style={{
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
-              gap: '10px',
-              padding: '6px 10px',
+              gap: '8px',
+              padding: '4px 8px',
               borderRadius: '8px',
               cursor: 'pointer',
+              flexShrink: 0,
               transition: 'background-color 0.15s ease',
             }}
             title="View Profile"
           >
             <div
               style={{
-                width: '34px',
-                height: '34px',
+                width: '32px',
+                height: '32px',
                 borderRadius: '50%',
                 backgroundColor: 'var(--primary)',
                 color: '#FFFFFF',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontWeight: 600,
-                fontSize: '13px',
+                fontWeight: 700,
+                fontSize: '12px',
+                flexShrink: 0,
               }}
             >
               {user.fullName ? user.fullName.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() : 'U'}
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-main)', lineHeight: 1.2 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+              <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-main)', lineHeight: 1.2, whiteSpace: 'nowrap', maxWidth: '88px', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {user.fullName}
               </span>
               <div style={{ marginTop: '2px' }}>

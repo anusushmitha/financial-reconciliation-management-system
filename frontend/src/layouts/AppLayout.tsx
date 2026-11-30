@@ -57,7 +57,7 @@ export const AppLayout: React.FC = () => {
   }
 
   return (
-    <div className={isCompact ? 'density-compact' : ''} style={{ display: 'flex', width: '100%', minHeight: '100vh', backgroundColor: '#F8FAFC' }}>
+    <div className={isCompact ? 'density-compact' : ''} style={{ display: 'flex', width: '100%', minHeight: '100vh', backgroundColor: 'var(--bg)' }}>
       <Sidebar />
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, overflowX: 'hidden' }}>
         <Topbar

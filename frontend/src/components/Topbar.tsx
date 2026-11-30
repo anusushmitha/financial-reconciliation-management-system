@@ -91,7 +91,8 @@ export const Topbar: React.FC<TopbarProps> = ({
       <header
       style={{
         height: '64px',
-        backgroundColor: '#FFFFFF',
+        backgroundColor: 'rgba(255, 255, 255, 0.92)',
+        backdropFilter: 'blur(8px)',
         borderBottom: '1px solid var(--border)',
         display: 'flex',
         alignItems: 'center',
@@ -103,17 +104,17 @@ export const Topbar: React.FC<TopbarProps> = ({
       }}
     >
       <div>
-        <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-main)', margin: 0, letterSpacing: '-0.01em' }}>
+        <h2 style={{ fontSize: '17px', fontWeight: 700, color: 'var(--text-primary)', margin: 0, letterSpacing: '-0.02em' }}>
           {title}
         </h2>
         {subtitle && (
-          <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '2px 0 0' }}>
+          <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '1px 0 0' }}>
             {subtitle}
           </p>
         )}
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
         {/* Astryx Omnibar Quick Search Trigger */}
         <button
           type="button"

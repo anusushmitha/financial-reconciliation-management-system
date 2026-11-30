@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -13,16 +13,27 @@ import {
   LogOut,
   Shield,
   Sliders,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { ShinyText } from './reactbits/ShinyText';
 
 export const Sidebar: React.FC = () => {
   const { user, logout, isAdmin } = useAuth();
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem('lendguard_sidebar_collapsed') === 'true');
+
+  const toggleCollapsed = () => {
+    setCollapsed((prev) => {
+      const next = !prev;
+      localStorage.setItem('lendguard_sidebar_collapsed', String(next));
+      return next;
+    });
+  };
 
   return (
     <aside style={{
-      width: '250px',
+      width: collapsed ? '74px' : '244px',
       backgroundColor: 'var(--sidebar)',
       color: '#F8FAFC',
       display: 'flex',
@@ -31,36 +42,88 @@ export const Sidebar: React.FC = () => {
       position: 'sticky',
       top: 0,
       flexShrink: 0,
-      borderRight: '1px solid #1E293B',
-      userSelect: 'none'
+      borderRight: '1px solid rgba(255, 255, 255, 0.07)',
+      userSelect: 'none',
+      transition: 'width 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
     }}>
       {/* Brand Header */}
       <div style={{
-        padding: '24px 20px',
+        padding: collapsed ? '20px 12px' : '22px 16px',
         display: 'flex',
         alignItems: 'center',
-        gap: '12px',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
+        justifyContent: collapsed ? 'center' : 'space-between',
+        gap: '10px',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.07)'
       }}>
-        <div style={{
-          width: '36px',
-          height: '36px',
-          borderRadius: '8px',
-          backgroundColor: 'var(--primary)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          color: '#FFFFFF'
-        }}>
-          <Shield size={20} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', overflow: 'hidden' }}>
+          <div style={{
+            width: '36px',
+            height: '36px',
+            borderRadius: '9px',
+            background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
+            boxShadow: '0 2px 8px rgba(37, 99, 235, 0.35)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: '#FFFFFF',
+            flexShrink: 0,
+          }}>
+            <Shield size={19} />
+          </div>
+          {!collapsed && (
+            <div style={{ overflow: 'hidden' }}>
+              <h1 style={{ fontSize: '15px', fontWeight: 800, letterSpacing: '0.04em', lineHeight: 1.2, color: '#FFFFFF', whiteSpace: 'nowrap' }}>
+                <ShinyText text="LENDGUARD AI" speed={3.5} />
+              </h1>
+              <span style={{ fontSize: '10px', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>Financial Operations</span>
+            </div>
+          )}
         </div>
-        <div>
-          <h1 style={{ fontSize: '16px', fontWeight: 800, letterSpacing: '0.04em', lineHeight: 1.2, color: '#FFFFFF' }}>
-            <ShinyText text="LENDGUARD AI" speed={3.5} />
-          </h1>
-          <span style={{ fontSize: '11px', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Financial Operations</span>
-        </div>
+        {!collapsed && (
+          <button
+            type="button"
+            onClick={toggleCollapsed}
+            title="Collapse sidebar"
+            aria-label="Collapse sidebar"
+            style={{
+              background: 'rgba(255, 255, 255, 0.05)',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              color: '#94A3B8',
+              cursor: 'pointer',
+              padding: '5px',
+              borderRadius: '6px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
+            }}
+          >
+            <ChevronLeft size={14} />
+          </button>
+        )}
       </div>
+      {collapsed && (
+        <button
+          type="button"
+          onClick={toggleCollapsed}
+          title="Expand sidebar"
+          aria-label="Expand sidebar"
+          style={{
+            margin: '10px auto 0',
+            background: 'rgba(255, 255, 255, 0.05)',
+            border: '1px solid rgba(255, 255, 255, 0.08)',
+            color: '#94A3B8',
+            cursor: 'pointer',
+            padding: '5px 10px',
+            borderRadius: '6px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <ChevronRight size={14} />
+        </button>
+      )}
 
       {/* Navigation List */}
       <nav style={{ flex: 1, padding: '16px 12px', display: 'flex', flexDirection: 'column', gap: '4px', overflowY: 'auto' }}>

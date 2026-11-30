@@ -276,10 +276,10 @@ export const ReportsPage: React.FC = () => {
               }}
             >
               {/* Institutional Header */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid #0F172A', paddingBottom: '16px', marginBottom: '20px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid #0B0F19', paddingBottom: '16px', marginBottom: '20px' }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <div style={{ width: '28px', height: '28px', backgroundColor: '#0F172A', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', fontWeight: 800, fontSize: '15px' }}>
+                    <div style={{ width: '28px', height: '28px', backgroundColor: '#0B0F19', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', fontWeight: 800, fontSize: '15px' }}>
                       LG
                     </div>
                     <span style={{ fontSize: '20px', fontWeight: 800, letterSpacing: '-0.02em', color: '#0F172A' }}>
@@ -292,28 +292,28 @@ export const ReportsPage: React.FC = () => {
                 </div>
 
                 <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '12px', fontWeight: 700, fontFamily: 'monospace', color: 'var(--primary)' }}>
+                  <div className="mono-num" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--primary)' }}>
                     REF: LGD-DOSSIER-{new Date().getFullYear()}-{(reconReport?.totals?.runs || 10).toString().padStart(4, '0')}
                   </div>
-                  <div style={{ fontSize: '11px', color: '#64748B', marginTop: '2px' }}>
+                  <div className="mono-num" style={{ fontSize: '11px', color: '#64748B', marginTop: '2px' }}>
                     Date: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
                   </div>
                 </div>
               </div>
 
               {/* Scope & Audit Window */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px', padding: '12px 16px', backgroundColor: '#F8FAFC', borderRadius: '6px', border: '1px solid #E2E8F0', marginBottom: '20px', fontSize: '12px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px', padding: '12px 16px', backgroundColor: '#F8FAFC', borderRadius: '8px', border: '1px solid var(--border)', marginBottom: '20px', fontSize: '12px' }}>
                 <div>
                   <span style={{ color: '#64748B', display: 'block' }}>Reporting Scope:</span>
                   <span style={{ fontWeight: 600 }}>Internal Lending vs. Settlement Feeds</span>
                 </div>
                 <div>
                   <span style={{ color: '#64748B', display: 'block' }}>Date Window:</span>
-                  <span style={{ fontWeight: 600 }}>{startDate || 'All Ingested Records'} &rarr; {endDate || 'Latest Run'}</span>
+                  <span className="mono-num" style={{ fontWeight: 600 }}>{startDate || 'All Ingested Records'} &rarr; {endDate || 'Latest Run'}</span>
                 </div>
                 <div>
                   <span style={{ color: '#64748B', display: 'block' }}>Certification Level:</span>
-                  <span style={{ fontWeight: 700, color: '#16A34A' }}>Audit-Certified (Unmodified)</span>
+                  <span style={{ fontWeight: 700, color: '#15803D' }}>Audit-Certified (Unmodified)</span>
                 </div>
               </div>
 
@@ -323,27 +323,27 @@ export const ReportsPage: React.FC = () => {
                   I. Executive Reconciliation Metrics
                 </h4>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px' }}>
-                  <div style={{ padding: '12px', border: '1px solid #E2E8F0', borderRadius: '6px', backgroundColor: '#FFFFFF' }}>
+                  <div style={{ padding: '12px', border: '1px solid var(--border)', borderRadius: '8px', backgroundColor: '#FFFFFF' }}>
                     <div style={{ fontSize: '11px', color: '#64748B' }}>Runs Executed</div>
-                    <div style={{ fontSize: '20px', fontWeight: 700, color: '#0F172A', marginTop: '4px' }}>
+                    <div className="mono-num" style={{ fontSize: '20px', fontWeight: 700, color: '#0F172A', marginTop: '4px' }}>
                       {reconReport?.totals.runs ?? 0}
                     </div>
                   </div>
-                  <div style={{ padding: '12px', border: '1px solid #BBF7D0', borderRadius: '6px', backgroundColor: '#F0FDF4' }}>
+                  <div style={{ padding: '12px', border: '1px solid #BBF7D0', borderRadius: '8px', backgroundColor: '#F0FDF4' }}>
                     <div style={{ fontSize: '11px', color: '#166534' }}>Matched Transactions</div>
-                    <div style={{ fontSize: '20px', fontWeight: 700, color: '#16A34A', marginTop: '4px' }}>
+                    <div className="mono-num" style={{ fontSize: '20px', fontWeight: 700, color: '#15803D', marginTop: '4px' }}>
                       {reconReport?.totals.matchedTransactions ?? reconReport?.totals.matched ?? 0}
                     </div>
                   </div>
-                  <div style={{ padding: '12px', border: '1px solid #FECACA', borderRadius: '6px', backgroundColor: '#FEF2F2' }}>
+                  <div style={{ padding: '12px', border: '1px solid #FECACA', borderRadius: '8px', backgroundColor: '#FEF2F2' }}>
                     <div style={{ fontSize: '11px', color: '#991B1B' }}>Flagged Exceptions</div>
-                    <div style={{ fontSize: '20px', fontWeight: 700, color: '#DC2626', marginTop: '4px' }}>
+                    <div className="mono-num" style={{ fontSize: '20px', fontWeight: 700, color: '#B91C1C', marginTop: '4px' }}>
                       {reconReport?.totals.exceptions ?? 0}
                     </div>
                   </div>
-                  <div style={{ padding: '12px', border: '1px solid #BFDBFE', borderRadius: '6px', backgroundColor: '#EFF6FF' }}>
+                  <div style={{ padding: '12px', border: '1px solid #BFDBFE', borderRadius: '8px', backgroundColor: '#EFF6FF' }}>
                     <div style={{ fontSize: '11px', color: '#1E40AF' }}>Match Efficacy</div>
-                    <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--primary)', marginTop: '4px' }}>
+                    <div className="mono-num" style={{ fontSize: '20px', fontWeight: 700, color: 'var(--primary)', marginTop: '4px' }}>
                       {(reconReport?.matchRate ?? 0).toFixed(1)}%
                     </div>
                   </div>

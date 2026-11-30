@@ -49,7 +49,7 @@ export const ResetPasswordPage: React.FC = () => {
           height: '52px',
           borderRadius: '50%',
           backgroundColor: '#DCFCE7',
-          color: '#16A34A',
+          color: '#15803D',
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -85,7 +85,7 @@ export const ResetPasswordPage: React.FC = () => {
         <div style={{
           backgroundColor: '#FEF2F2',
           border: '1px solid #FECACA',
-          color: '#DC2626',
+          color: '#B91C1C',
           padding: '10px 14px',
           borderRadius: '8px',
           fontSize: '13px',

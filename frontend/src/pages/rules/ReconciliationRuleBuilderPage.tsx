@@ -311,7 +311,7 @@ export const ReconciliationRuleBuilderPage: React.FC = () => {
         {/* Card 2: Date Slippage & AI Calibration */}
         <div className="card" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid #E2E8F0', paddingBottom: '12px' }}>
-            <Calendar size={18} style={{ color: '#16A34A' }} />
+            <Calendar size={18} style={{ color: '#15803D' }} />
             <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
               Date Slippage & AI Outlier Calibration
             </h3>
@@ -322,7 +322,7 @@ export const ReconciliationRuleBuilderPage: React.FC = () => {
               <label style={{ fontSize: '13px', fontWeight: 600, color: '#334155' }}>
                 Settlement Date Slippage Buffer
               </label>
-              <span style={{ fontSize: '13px', fontWeight: 700, color: '#16A34A' }}>
+              <span className="mono-num" style={{ fontSize: '13px', fontWeight: 700, color: '#15803D' }}>
                 ±{policy.dateSlippageDays} Days
               </span>
             </div>
@@ -345,7 +345,7 @@ export const ReconciliationRuleBuilderPage: React.FC = () => {
               <label style={{ fontSize: '13px', fontWeight: 600, color: '#334155' }}>
                 IsolationForest Outlier Trigger Score
               </label>
-              <span style={{ fontSize: '13px', fontWeight: 700, color: '#DC2626' }}>
+              <span className="mono-num" style={{ fontSize: '13px', fontWeight: 700, color: '#B91C1C' }}>
                 {(policy.isolationForestOutlierThreshold * 100).toFixed(0)}% Risk
               </span>
             </div>

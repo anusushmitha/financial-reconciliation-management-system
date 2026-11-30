@@ -248,6 +248,7 @@ export const Topbar: React.FC<TopbarProps> = ({
             <Bell size={16} />
             {unreadCount > 0 && (
               <span
+                className="mono-num"
                 style={{
                   position: 'absolute',
                   top: '-4px',
@@ -255,7 +256,7 @@ export const Topbar: React.FC<TopbarProps> = ({
                   minWidth: '16px',
                   height: '16px',
                   borderRadius: '999px',
-                  backgroundColor: '#DC2626',
+                  backgroundColor: '#B91C1C',
                   color: '#FFFFFF',
                   fontSize: '10px',
                   fontWeight: 700,
@@ -279,16 +280,16 @@ export const Topbar: React.FC<TopbarProps> = ({
                 width: '340px',
                 maxHeight: '420px',
                 backgroundColor: '#FFFFFF',
-                border: '1px solid #E2E8F0',
+                border: '1px solid var(--border)',
                 borderRadius: '12px',
-                boxShadow: '0 20px 25px -5px rgba(0,0,0,0.12)',
+                boxShadow: '0 20px 25px -5px rgba(15, 23, 42, 0.14)',
                 zIndex: 120,
                 display: 'flex',
                 flexDirection: 'column',
                 overflow: 'hidden',
               }}
             >
-              <div style={{ padding: '12px 14px', borderBottom: '1px solid #E2E8F0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#F8FAFC' }}>
+              <div style={{ padding: '12px 14px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#F8FAFC' }}>
                 <span style={{ fontSize: '13px', fontWeight: 700, color: '#0F172A' }}>
                   Notification Feed ({history.length})
                 </span>
@@ -326,7 +327,7 @@ export const Topbar: React.FC<TopbarProps> = ({
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2px' }}>
                         <span style={{ fontSize: '12px', fontWeight: 700, color: '#1E293B' }}>{item.title}</span>
-                        <span style={{ fontSize: '10px', color: '#94A3B8' }}>
+                        <span className="mono-num" style={{ fontSize: '10px', color: '#94A3B8' }}>
                           {new Date(item.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
                       </div>

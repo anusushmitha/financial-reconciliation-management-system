@@ -18,14 +18,18 @@ export const CircularGauge: React.FC<CircularGaugeProps> = ({
   sublabel,
   color,
 }) => {
-  const [animatedOffset, setAnimatedOffset] = useState(100);
   const radius = (size - strokeWidth * 2) / 2;
   const circumference = 2 * Math.PI * radius;
+  const [animatedOffset, setAnimatedOffset] = useState(circumference);
 
   // Determine color based on financial match rate or user override
   const gaugeColor =
-    color || (value >= 90 ? '#16A34A' : value >= 75 ? '#D97706' : '#DC2626');
+    color || (value >= 90 ? '#15803D' : value >= 75 ? '#B45309' : '#B91C1C');
   const trackColor = '#E2E8F0';
+
+  const innerDiameter = Math.max(36, size - strokeWidth * 2.5);
+  const valueFontSize = Math.min(26, Math.max(12, Math.round(innerDiameter * (label ? 0.23 : 0.27))));
+  const labelFontSize = Math.min(11, Math.max(8, Math.round(innerDiameter * 0.10)));
 
   useEffect(() => {
     const clamped = Math.min(Math.max(value, 0), 100);
@@ -71,6 +75,7 @@ export const CircularGauge: React.FC<CircularGaugeProps> = ({
           style={{
             position: 'absolute',
             inset: 0,
+            padding: `${strokeWidth + 4}px`,
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -78,12 +83,34 @@ export const CircularGauge: React.FC<CircularGaugeProps> = ({
             pointerEvents: 'none',
           }}
         >
-          <div style={{ fontSize: '24px', fontWeight: 800, color: gaugeColor, lineHeight: 1 }}>
+          <div
+            className="mono-num"
+            style={{
+              fontSize: `${valueFontSize}px`,
+              fontWeight: 800,
+              color: gaugeColor,
+              lineHeight: 1,
+              letterSpacing: '-0.03em',
+            }}
+          >
             <AnimatedCounter value={value} decimals={1} suffix="%" duration={1100} />
           </div>
-          <span style={{ fontSize: '11px', fontWeight: 600, color: '#64748B', marginTop: '4px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-            {label}
-          </span>
+          {label && (
+            <span
+              style={{
+                fontSize: `${labelFontSize}px`,
+                fontWeight: 700,
+                color: '#64748B',
+                marginTop: '3px',
+                textTransform: 'uppercase',
+                letterSpacing: '0.03em',
+                textAlign: 'center',
+                lineHeight: 1.1,
+              }}
+            >
+              {label}
+            </span>
+          )}
         </div>
       </div>
       {sublabel && (

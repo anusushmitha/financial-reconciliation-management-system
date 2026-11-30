@@ -9,6 +9,7 @@ using LendGuard.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
 namespace LendGuard.Api.Controllers;
@@ -35,6 +36,7 @@ public class SystemController : ApiControllerBase
     private readonly IAuditService _auditService;
     private readonly INotificationService _notificationService;
     private readonly IAiClientService _aiClient;
+    private readonly IConfiguration _configuration;
     private readonly ILogger<SystemController> _logger;
 
     public SystemController(
@@ -42,12 +44,14 @@ public class SystemController : ApiControllerBase
         IAuditService auditService,
         INotificationService notificationService,
         IAiClientService aiClient,
+        IConfiguration configuration,
         ILogger<SystemController> logger)
     {
         _context = context;
         _auditService = auditService;
         _notificationService = notificationService;
         _aiClient = aiClient;
+        _configuration = configuration;
         _logger = logger;
     }
 
@@ -251,5 +255,22 @@ public class SystemController : ApiControllerBase
         var txns = await _context.Transactions.AsNoTracking().ToListAsync(cancellationToken);
         var calibrated = await _aiClient.CalibrateModelAsync(txns, cancellationToken);
         return Ok(new { success = calibrated, sampleCount = txns.Count, calibrationMode = calibrated ? "live-portfolio-fitted" : "baseline-fallback" });
+    }
+
+    public record InternalBroadcastRequest(string EventType, string Title, string Message, object? Data = null);
+
+    [HttpPost("internal-broadcast")]
+    [AllowAnonymous]
+    public async Task<IActionResult> InternalBroadcast([FromBody] InternalBroadcastRequest request, CancellationToken cancellationToken)
+    {
+        var expectedKey = _configuration["AI_SERVICE_KEY"] ?? "lendguard_internal_ai_secret_key_2026";
+        var providedKey = Request.Headers["X-Service-Key"].FirstOrDefault();
+        if (string.IsNullOrWhiteSpace(providedKey) || !string.Equals(providedKey, expectedKey, StringComparison.Ordinal))
+        {
+            return Unauthorized();
+        }
+
+        await _notificationService.BroadcastEventAsync(request.EventType, request.Title, request.Message, request.Data, cancellationToken);
+        return Ok(new { broadcast = true });
     }
 }

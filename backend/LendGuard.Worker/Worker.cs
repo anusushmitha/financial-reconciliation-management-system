@@ -1,4 +1,6 @@
 using System;
+using System.Net.Http;
+using System.Net.Http.Json;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -7,6 +9,7 @@ using LendGuard.Domain;
 using LendGuard.Domain.Entities;
 using LendGuard.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -17,12 +20,16 @@ public class Worker : BackgroundService
 {
     private readonly IServiceProvider _serviceProvider;
     private readonly ILogger<Worker> _logger;
+    private readonly IConfiguration _configuration;
+    private readonly HttpClient _httpClient = new() { Timeout = TimeSpan.FromSeconds(5) };
     private readonly string _workerId = $"worker-{Environment.MachineName}-{Guid.NewGuid():N}";
+    private DateTimeOffset _lastIdleHydrationCheck = DateTimeOffset.MinValue;
 
-    public Worker(IServiceProvider serviceProvider, ILogger<Worker> logger)
+    public Worker(IServiceProvider serviceProvider, ILogger<Worker> logger, IConfiguration configuration)
     {
         _serviceProvider = serviceProvider;
         _logger = logger;
+        _configuration = configuration;
     }
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -36,6 +43,13 @@ public class Worker : BackgroundService
                 var processed = await ProcessNextJobAsync(stoppingToken);
                 if (!processed)
                 {
+                    if ((DateTimeOffset.UtcNow - _lastIdleHydrationCheck) >= TimeSpan.FromSeconds(15))
+                    {
+                        _lastIdleHydrationCheck = DateTimeOffset.UtcNow;
+                        using var idleScope = _serviceProvider.CreateScope();
+                        await HydrateAndNotifyAsync(idleScope, null, stoppingToken);
+                    }
+
                     // No pending jobs, wait for polling interval
                     await Task.Delay(TimeSpan.FromSeconds(3), stoppingToken);
                 }
@@ -104,6 +118,7 @@ public class Worker : BackgroundService
                 if (payloadDoc.RootElement.TryGetProperty("runId", out var runIdProp) && Guid.TryParse(runIdProp.GetString(), out var runId))
                 {
                     await reconService.ExecuteReconciliationRunAsync(runId, cancellationToken);
+                    await HydrateAndNotifyAsync(scope, runId, cancellationToken);
                 }
             }
 
@@ -134,5 +149,37 @@ public class Worker : BackgroundService
         }
 
         return true;
+    }
+
+    private async Task HydrateAndNotifyAsync(IServiceScope scope, Guid? runId, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var hydrationService = scope.ServiceProvider.GetRequiredService<IAiHydrationService>();
+            var hydratedCount = await hydrationService.HydratePendingExceptionsAsync(runId, batchSize: 5, cancellationToken);
+            if (hydratedCount <= 0)
+            {
+                return;
+            }
+
+            var apiBaseUrl = _configuration["BACKEND_API_URL"] ?? "http://localhost:5000";
+            var serviceKey = _configuration["AI_SERVICE_KEY"] ?? "lendguard_internal_ai_secret_key_2026";
+            using var req = new HttpRequestMessage(HttpMethod.Post, $"{apiBaseUrl.TrimEnd('/')}/api/v1/system/internal-broadcast")
+            {
+                Content = JsonContent.Create(new
+                {
+                    eventType = "AI_HYDRATED",
+                    title = "Background AI Hydration Complete",
+                    message = $"Auto-analyzed {hydratedCount} newly flagged discrepancy exception(s) with ML + NVIDIA Nemotron.",
+                    data = new { runId, hydratedCount }
+                })
+            };
+            req.Headers.Add("X-Service-Key", serviceKey);
+            await _httpClient.SendAsync(req, cancellationToken);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogDebug(ex, "Non-fatal issue during background AI hydration or SignalR notification.");
+        }
     }
 }

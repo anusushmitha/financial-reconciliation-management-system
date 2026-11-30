@@ -485,4 +485,51 @@ public class ExceptionWorkflowTests
         Assert.Equal(10000m, posted.TotalCredit);
         auditMock.Verify(a => a.LogAsync("JOURNAL_POSTED", "EXCEPTION", exc.Id, userId, It.IsAny<object>(), null, It.IsAny<System.Threading.CancellationToken>()), Times.Once);
     }
+
+    [Fact]
+    public async Task AI02_BackgroundAiHydration_HydratesOnlyUnhydratedOpenExceptions()
+    {
+        var options = new DbContextOptionsBuilder<LendGuardDbContext>()
+            .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new LendGuardDbContext(options);
+        var runId = Guid.NewGuid();
+
+        var unhydratedOpen = new DiscrepancyException
+        {
+            Id = Guid.NewGuid(),
+            ReconciliationRunId = runId,
+            ExceptionType = ExceptionType.AmountMismatch,
+            Severity = ExceptionSeverity.High,
+            Status = ExceptionStatus.Open,
+            DiscrepancyAmount = 4200m
+        };
+        var resolvedExc = new DiscrepancyException
+        {
+            Id = Guid.NewGuid(),
+            ReconciliationRunId = runId,
+            ExceptionType = ExceptionType.MissingSettlement,
+            Severity = ExceptionSeverity.Medium,
+            Status = ExceptionStatus.Resolved,
+            DiscrepancyAmount = 1000m
+        };
+        context.Exceptions.AddRange(unhydratedOpen, resolvedExc);
+        await context.SaveChangesAsync();
+
+        var aiMock = new Mock<IAiClientService>();
+        aiMock.Setup(m => m.AnalyzeAnomalyAsync(It.IsAny<DiscrepancyException>(), It.IsAny<Transaction?>(), default))
+            .ReturnsAsync(new AiAnalysisDto { AnalysisId = Guid.NewGuid(), AnalysisType = AiAnalysisType.Anomaly, ModelName = "tri-ensemble-v3", Summary = "High risk", Status = AiAnalysisStatus.Completed });
+        aiMock.Setup(m => m.ExplainExceptionAsync(It.IsAny<DiscrepancyException>(), It.IsAny<Transaction?>(), It.IsAny<Transaction?>(), default))
+            .ReturnsAsync(new AiAnalysisDto { AnalysisId = Guid.NewGuid(), AnalysisType = AiAnalysisType.Explanation, ModelName = "nvidia/nemotron-3.5-bolt-e4b", Summary = "Variance summary", Status = AiAnalysisStatus.Completed });
+
+        var loggerMock = new Mock<Microsoft.Extensions.Logging.ILogger<AiHydrationService>>();
+        var service = new AiHydrationService(context, aiMock.Object, loggerMock.Object);
+
+        var count = await service.HydratePendingExceptionsAsync(runId, batchSize: 5);
+
+        Assert.Equal(1, count);
+        Assert.Equal(2, await context.AiAnalyses.CountAsync(a => a.ExceptionId == unhydratedOpen.Id));
+        Assert.Equal(0, await context.AiAnalyses.CountAsync(a => a.ExceptionId == resolvedExc.Id));
+    }
 }

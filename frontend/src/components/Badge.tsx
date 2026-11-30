@@ -52,6 +52,8 @@ export const Badge: React.FC<BadgeProps> = ({
         padding: size === 'sm' ? '2px 8px' : '4px 10px',
         fontSize: size === 'sm' ? '11px' : '12px',
         fontWeight: 600,
+        letterSpacing: '0.02em',
+        fontVariantNumeric: 'tabular-nums',
         lineHeight: 1.2,
         borderRadius: '9999px',
         backgroundColor: colors.bg,

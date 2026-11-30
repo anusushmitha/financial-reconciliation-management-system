@@ -118,16 +118,16 @@ export const DashboardPage: React.FC = () => {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '20px' }}>
           {/* Total Transactions */}
           <SpotlightCard
-            spotlightColor="rgba(37, 99, 235, 0.12)"
-            style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}
+            spotlightColor="rgba(29, 78, 216, 0.12)"
+            style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px', borderTop: '3px solid #1D4ED8' }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 500 }}>Total Transactions</span>
+              <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Total Transactions</span>
               <div style={{ width: '32px', height: '32px', borderRadius: '8px', backgroundColor: '#EFF6FF', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Layers size={18} />
+                <Layers size={17} />
               </div>
             </div>
-            <div style={{ fontSize: '26px', fontWeight: 700, color: 'var(--text-main)', letterSpacing: '-0.02em' }}>
+            <div className="mono-num" style={{ fontSize: '28px', fontWeight: 700, color: 'var(--text-main)', letterSpacing: '-0.03em' }}>
               <AnimatedCounter value={summary.totalTransactions} duration={800} />
             </div>
             <div style={{ fontSize: '12px', color: '#64748B' }}>
@@ -137,19 +137,19 @@ export const DashboardPage: React.FC = () => {
 
           {/* Matched Transactions */}
           <SpotlightCard
-            spotlightColor="rgba(22, 163, 74, 0.12)"
-            style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}
+            spotlightColor="rgba(21, 128, 61, 0.12)"
+            style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px', borderTop: '3px solid #15803D' }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 500 }}>Matched</span>
-              <div style={{ width: '32px', height: '32px', borderRadius: '8px', backgroundColor: '#F0FDF4', color: '#16A34A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <CheckCircle2 size={18} />
+              <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Matched</span>
+              <div style={{ width: '32px', height: '32px', borderRadius: '8px', backgroundColor: '#F0FDF4', color: '#15803D', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <CheckCircle2 size={17} />
               </div>
             </div>
-            <div style={{ fontSize: '26px', fontWeight: 700, color: '#16A34A', letterSpacing: '-0.02em' }}>
+            <div className="mono-num" style={{ fontSize: '28px', fontWeight: 700, color: '#15803D', letterSpacing: '-0.03em' }}>
               <AnimatedCounter value={summary.matchedTransactions} duration={850} />
             </div>
-            <div style={{ fontSize: '12px', color: '#16A34A', display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <div className="mono-num" style={{ fontSize: '12px', color: '#15803D', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
               <TrendingUp size={14} />
               <span>
                 <AnimatedCounter value={summary.matchRate} decimals={1} duration={950} suffix="% Match Rate" />
@@ -159,19 +159,19 @@ export const DashboardPage: React.FC = () => {
 
           {/* Open Exceptions */}
           <SpotlightCard
-            spotlightColor="rgba(220, 38, 38, 0.12)"
-            style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}
+            spotlightColor="rgba(185, 28, 28, 0.12)"
+            style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px', borderTop: '3px solid #B91C1C' }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 500 }}>Open Exceptions</span>
-              <div style={{ width: '32px', height: '32px', borderRadius: '8px', backgroundColor: '#FEF2F2', color: '#DC2626', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <AlertTriangle size={18} />
+              <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Open Exceptions</span>
+              <div style={{ width: '32px', height: '32px', borderRadius: '8px', backgroundColor: '#FEF2F2', color: '#B91C1C', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <AlertTriangle size={17} />
               </div>
             </div>
-            <div style={{ fontSize: '26px', fontWeight: 700, color: '#DC2626', letterSpacing: '-0.02em' }}>
+            <div className="mono-num" style={{ fontSize: '28px', fontWeight: 700, color: '#B91C1C', letterSpacing: '-0.03em' }}>
               <AnimatedCounter value={summary.openExceptions} duration={800} />
             </div>
-            <div style={{ fontSize: '12px', color: '#DC2626' }}>
+            <div style={{ fontSize: '12px', color: '#B91C1C', fontWeight: 500 }}>
               Requiring investigation
             </div>
           </SpotlightCard>
@@ -179,15 +179,15 @@ export const DashboardPage: React.FC = () => {
           {/* Resolved Exceptions */}
           <SpotlightCard
             spotlightColor="rgba(100, 116, 139, 0.12)"
-            style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}
+            style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px', borderTop: '3px solid #475569' }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 500 }}>Resolved Discrepancies</span>
-              <div style={{ width: '32px', height: '32px', borderRadius: '8px', backgroundColor: '#F8FAFC', color: '#64748B', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Clock size={18} />
+              <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Resolved Discrepancies</span>
+              <div style={{ width: '32px', height: '32px', borderRadius: '8px', backgroundColor: '#F8FAFC', color: '#475569', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Clock size={17} />
               </div>
             </div>
-            <div style={{ fontSize: '26px', fontWeight: 700, color: 'var(--text-main)', letterSpacing: '-0.02em' }}>
+            <div className="mono-num" style={{ fontSize: '28px', fontWeight: 700, color: 'var(--text-main)', letterSpacing: '-0.03em' }}>
               <AnimatedCounter value={summary.resolvedExceptions} duration={850} />
             </div>
             <div style={{ fontSize: '12px', color: '#64748B' }}>
@@ -197,19 +197,19 @@ export const DashboardPage: React.FC = () => {
 
           {/* Unmatched / Pending */}
           <SpotlightCard
-            spotlightColor="rgba(217, 119, 6, 0.12)"
-            style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}
+            spotlightColor="rgba(180, 83, 9, 0.12)"
+            style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px', borderTop: '3px solid #B45309' }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 500 }}>Unmatched &amp; Exception</span>
-              <div style={{ width: '32px', height: '32px', borderRadius: '8px', backgroundColor: '#FFFBEB', color: '#D97706', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <ArrowUpRight size={18} />
+              <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Unmatched &amp; Exception</span>
+              <div style={{ width: '32px', height: '32px', borderRadius: '8px', backgroundColor: '#FFFBEB', color: '#B45309', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <ArrowUpRight size={17} />
               </div>
             </div>
-            <div style={{ fontSize: '26px', fontWeight: 700, color: '#D97706', letterSpacing: '-0.02em' }}>
+            <div className="mono-num" style={{ fontSize: '28px', fontWeight: 700, color: '#B45309', letterSpacing: '-0.03em' }}>
               <AnimatedCounter value={summary.unmatchedTransactions} duration={800} />
             </div>
-            <div style={{ fontSize: '12px', color: '#D97706' }}>
+            <div style={{ fontSize: '12px', color: '#B45309', fontWeight: 500 }}>
               Pending or flagged ledger rows
             </div>
           </SpotlightCard>
@@ -217,7 +217,7 @@ export const DashboardPage: React.FC = () => {
       )}
 
       {/* Analytics Charts */}
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '20px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '20px' }}>
         {/* Trend Area Chart */}
         <div className="card" style={{ padding: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>

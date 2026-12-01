@@ -576,9 +576,11 @@ public class ReconciliationService : IReconciliationService
             run.CompletedAt = DateTimeOffset.UtcNow;
 
             var runIdToken = run.Id.ToString();
-            var pendingJobs = await _context.BackgroundJobs
-                .Where(j => j.JobType == BackgroundJobType.Reconciliation && j.Status == BackgroundJobStatus.Pending && j.Payload.Contains(runIdToken))
+            var pendingReconciliationJobs = await _context.BackgroundJobs
+                .Where(j => j.JobType == BackgroundJobType.Reconciliation && j.Status == BackgroundJobStatus.Pending)
                 .ToListAsync(cancellationToken);
+            var pendingJobs = pendingReconciliationJobs
+                .Where(j => j.Payload.Contains(runIdToken, StringComparison.OrdinalIgnoreCase));
             foreach (var pendingJob in pendingJobs)
             {
                 pendingJob.Status = BackgroundJobStatus.Completed;

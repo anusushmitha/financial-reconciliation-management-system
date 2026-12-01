@@ -4,7 +4,7 @@ import { StatusBadge } from './Badge';
 import { SpotlightCard } from './reactbits/SpotlightCard';
 import { DecryptedText } from './reactbits/DecryptedText';
 import { ShinyText } from './reactbits/ShinyText';
-import { ArrowLeftRight, AlertCircle, CheckCircle2, Calendar, FileText, ArrowRight } from 'lucide-react';
+import { ArrowLeftRight, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 interface LedgerDiffVisualizerProps {
   internalTx?: TransactionSummary | null;

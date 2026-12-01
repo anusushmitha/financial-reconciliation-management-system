@@ -665,9 +665,12 @@ export const ExceptionListPage: React.FC = () => {
                             }}
                             disabled={inlineAssigningId === ex.id}
                             style={{
+                              maxWidth: '148px',
+                              textOverflow: 'ellipsis',
+                              whiteSpace: 'nowrap',
                               fontSize: '12px',
                               fontWeight: 500,
-                              padding: '3px 8px',
+                              padding: '3px 6px',
                               borderRadius: '6px',
                               border: ex.assignedTo ? (isAssignedToMe ? '1px solid #BBF7D0' : '1px solid #CBD5E1') : '1px dashed #F59E0B',
                               backgroundColor: ex.assignedTo ? (isAssignedToMe ? '#DCFCE7' : '#F8FAFC') : '#FEF3C7',
@@ -729,13 +732,13 @@ export const ExceptionListPage: React.FC = () => {
                           </button>
                         )}
                       </td>
-                      <td style={{ fontSize: '13px', color: '#64748B' }}>
-                        {new Date(ex.createdAt).toLocaleString()}
+                      <td style={{ fontSize: '11px', color: '#64748B', whiteSpace: 'nowrap' }} title={new Date(ex.createdAt).toLocaleString()}>
+                        {new Date(ex.createdAt).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                       </td>
-                      <td style={{ textAlign: 'right' }}>
+                      <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
                         <button
                           className="btn btn-secondary"
-                          style={{ fontSize: '12px', padding: '4px 10px' }}
+                          style={{ fontSize: '11px', padding: '4px 8px', whiteSpace: 'nowrap' }}
                           onClick={(e) => {
                             e.stopPropagation();
                             navigate(`/exceptions/${ex.id}`);

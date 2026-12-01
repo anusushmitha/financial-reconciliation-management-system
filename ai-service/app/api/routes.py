@@ -57,7 +57,14 @@ def explain_exception(
     summary, refs, rec, model_used, elapsed_ms = llm_explainer_service.explain(
         request.exceptionType, request.evidence
     )
-    provider = "nvidia" if ("nvidia" in model_used or "minimax" in model_used) else "offline"
+    if "offline" in model_used or "deterministic" in model_used:
+        provider = "offline"
+    elif "gpt" in model_used or settings.ai_provider.lower() in ("openai", "chatgpt"):
+        provider = "openai"
+    elif "nvidia" in model_used or "minimax" in model_used:
+        provider = "nvidia"
+    else:
+        provider = settings.ai_provider.lower() or "offline"
     return ExceptionExplanationResponse(
         status="COMPLETED",
         summary=summary,

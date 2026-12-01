@@ -275,7 +275,9 @@ function Start-LendGuard {
     $apiDir = Join-Path $ScriptDir "backend\LendGuard.Api"
     $apiDll = Join-Path $apiDir "bin\Release\net10.0\LendGuard.Api.dll"
 
-    if (-not (Test-Path $apiDll)) {
+    $backendCsLatest = (Get-ChildItem (Join-Path $ScriptDir "backend") -Recurse -Filter "*.cs" | Sort-Object LastWriteTime -Descending | Select-Object -First 1).LastWriteTime
+    $needsApiBuild = (-not (Test-Path $apiDll)) -or ($backendCsLatest -gt (Get-Item $apiDll).LastWriteTime)
+    if ($needsApiBuild -and -not (Test-PortListening 5000)) {
         Write-Host "  [BUILD] Compiling Backend in Release mode..." -ForegroundColor Yellow
         & $dotnetExe build "$apiDir\LendGuard.Api.csproj" --configuration Release --verbosity quiet
     }
@@ -319,15 +321,16 @@ function Start-LendGuard {
     $workerDir = Join-Path $ScriptDir "backend\LendGuard.Worker"
     $workerDll = Join-Path $workerDir "bin\Release\net10.0\LendGuard.Worker.dll"
 
-    if (-not (Test-Path $workerDll)) {
-        Write-Host "  [BUILD] Compiling Worker in Release mode..." -ForegroundColor Yellow
-        & $dotnetExe build "$workerDir\LendGuard.Worker.csproj" --configuration Release --verbosity quiet
-    }
-
     $workerRunning = $false
     if ($Pids.ContainsKey("worker")) {
         $existing = Get-Process -Id $Pids["worker"] -ErrorAction SilentlyContinue
         if ($null -ne $existing -and -not $existing.HasExited) { $workerRunning = $true }
+    }
+
+    $needsWorkerBuild = (-not (Test-Path $workerDll)) -or ($backendCsLatest -gt (Get-Item $workerDll).LastWriteTime)
+    if ($needsWorkerBuild -and -not $workerRunning) {
+        Write-Host "  [BUILD] Compiling Worker in Release mode..." -ForegroundColor Yellow
+        & $dotnetExe build "$workerDir\LendGuard.Worker.csproj" --configuration Release --verbosity quiet
     }
 
     if ($workerRunning) {
@@ -459,6 +462,16 @@ function Stop-LendGuard {
             }
         } catch {}
     }
+
+    # 3. Ensure portless LendGuard .NET processes (e.g. Outbox Worker) are also stopped
+    try {
+        Get-CimInstance Win32_Process -Filter "Name = 'dotnet.exe'" -ErrorAction SilentlyContinue |
+            Where-Object { $_.CommandLine -like "*LendGuard.Worker.dll*" -or $_.CommandLine -like "*LendGuard.Api.dll*" } |
+            ForEach-Object {
+                Write-Host "  Terminating LendGuard .NET process (PID: $($_.ProcessId))..." -ForegroundColor Yellow
+                Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue
+            }
+    } catch {}
 
     Start-Sleep -Seconds 1
     Write-Host ""

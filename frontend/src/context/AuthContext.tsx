@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { UserProfile } from '../types';
 import { api } from '../services/api';
 
@@ -23,6 +23,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [token, setToken] = useState<string | null>(() => localStorage.getItem('lendguard_token'));
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
+  const logout = useCallback(() => {
+    setUser(null);
+    setToken(null);
+    localStorage.removeItem('lendguard_token');
+    localStorage.removeItem('lendguard_user');
+  }, []);
+
   useEffect(() => {
     const bootstrap = async () => {
       if (token) {
@@ -37,7 +44,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setIsLoading(false);
     };
     bootstrap();
-  }, [token]);
+  }, [token, logout]);
 
   const login = async (email: string, pass: string) => {
     const res = await api.login(email, pass);
@@ -45,13 +52,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(res.user);
     localStorage.setItem('lendguard_token', res.accessToken);
     localStorage.setItem('lendguard_user', JSON.stringify(res.user));
-  };
-
-  const logout = () => {
-    setUser(null);
-    setToken(null);
-    localStorage.removeItem('lendguard_token');
-    localStorage.removeItem('lendguard_user');
   };
 
   const isAdmin = user?.role === 'ADMIN';

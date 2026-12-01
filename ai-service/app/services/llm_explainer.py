@@ -24,11 +24,27 @@ CANDIDATE_MODELS_REASONING = [
     "minimaxai/minimax-m3.1-flash",
 ]
 
+CANDIDATE_MODELS_OPENAI = [
+    "gpt-4o-mini",
+    "gpt-4.1-mini",
+    "gpt-4o",
+]
+
 class LLMExplainerService:
+    def _is_openai_provider(self) -> bool:
+        return (settings.ai_provider or "").strip().lower() in ("openai", "chatgpt")
+
+    def _resolve_base_url(self) -> str:
+        base = (settings.ai_base_url or "").strip().rstrip("/")
+        if self._is_openai_provider() and (not base or "nvidia.com" in base.lower()):
+            return "https://api.openai.com/v1"
+        return base or "https://integrate.api.nvidia.com/v1"
+
     def _get_model_cascade(self, exception_type: str) -> List[str]:
-        """Dynamically orders models based on exception complexity and user preferences."""
-        # Ambiguous matches and multi-part partial splits benefit from deep reasoning MoE models
-        if exception_type in ("AMBIGUOUS_MATCH", "PARTIAL_SETTLEMENT", "DUPLICATE"):
+        """Dynamically orders models based on exception complexity, active provider, and user preferences."""
+        if self._is_openai_provider():
+            base_pool = list(CANDIDATE_MODELS_OPENAI)
+        elif exception_type in ("AMBIGUOUS_MATCH", "PARTIAL_SETTLEMENT", "DUPLICATE"):
             base_pool = list(CANDIDATE_MODELS_REASONING)
         else:
             base_pool = list(CANDIDATE_MODELS_FAST)
@@ -43,7 +59,7 @@ class LLMExplainerService:
         return base_pool
 
     def _call_single_model(self, model: str, exception_type: str, evidence: ExplanationEvidence, timeout: float = 6.0) -> Optional[Tuple[str, str, int]]:
-        url = f"{settings.ai_base_url.rstrip('/')}/chat/completions"
+        url = f"{self._resolve_base_url()}/chat/completions"
         headers = {
             "Authorization": f"Bearer {settings.ai_api_key}",
             "Content-Type": "application/json"
@@ -187,8 +203,8 @@ class LLMExplainerService:
         if not evidence_refs:
             evidence_refs = ["referenceMatch"]
 
-        # 1. Attempt adaptive NVIDIA NIM inference if enabled
-        if settings.ai_provider.lower() == "nvidia" and settings.ai_api_key:
+        # 1. Attempt adaptive cloud LLM inference (NVIDIA NIM or OpenAI/ChatGPT) if enabled
+        if settings.ai_provider.lower() in ("nvidia", "openai", "chatgpt") and settings.ai_api_key:
             nim_result = self._call_nvidia_nim_router(exception_type, evidence)
             if nim_result:
                 summary, recommendation, model_used, elapsed_ms = nim_result

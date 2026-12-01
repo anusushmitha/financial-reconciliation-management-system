@@ -701,7 +701,7 @@ export const ExceptionDetailPage: React.FC = () => {
                                 boxShadow: isLiveAi ? '0 0 6px rgba(22, 163, 74, 0.7)' : 'none'
                               }} />
                               <span style={{ fontSize: '11px', fontWeight: 700, color: isLiveAi ? '#166534' : '#92400E' }}>
-                                <ShinyText text={isLiveAi ? 'VERIFIED LIVE NVIDIA AI' : 'AI OFFLINE • STANDARD REFERENCE'} speed={2.5} />
+                                <ShinyText text={isLiveAi ? (explanationAnalysis.modelName?.toLowerCase().includes('gpt') ? 'VERIFIED LIVE OPENAI AI' : 'VERIFIED LIVE NVIDIA AI') : 'AI OFFLINE • STANDARD REFERENCE'} speed={2.5} />
                               </span>
                               <span style={{
                                 fontSize: '11px',
@@ -716,7 +716,7 @@ export const ExceptionDetailPage: React.FC = () => {
                               </span>
                             </div>
                             <span style={{ fontSize: '11px', color: '#64748B', fontWeight: 500 }}>
-                              {isLiveAi ? 'NVIDIA NIM Live API' : 'Fallback Active Until AI Reconnects'}
+                              {isLiveAi ? (explanationAnalysis.modelName?.toLowerCase().includes('gpt') ? 'OpenAI ChatGPT Live API' : 'NVIDIA NIM Live API') : 'Fallback Active Until AI Reconnects'}
                             </span>
                           </div>
                         );

@@ -497,16 +497,16 @@ export const ImportsPage: React.FC = () => {
             />
           ) : (
             <div style={{ overflowX: 'auto' }}>
-              <table className="table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <table className="table" style={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'auto' }}>
                 <thead>
                   <tr>
-                    <th>Batch Reference</th>
+                    <th>Batch Ref</th>
                     <th>Source</th>
                     <th>File Name</th>
-                    <th>Total Rows</th>
+                    <th>Rows</th>
                     <th>Valid</th>
-                    <th>Rejected</th>
-                    <th>Duplicates</th>
+                    <th>Rej</th>
+                    <th>Dup</th>
                     <th>Status</th>
                     <th>Uploaded</th>
                     <th style={{ textAlign: 'right' }}>Action</th>
@@ -519,41 +519,43 @@ export const ImportsPage: React.FC = () => {
                       style={{ cursor: 'pointer' }}
                       onClick={() => navigate(`/imports/${b.id}/validation`)}
                     >
-                      <td className="mono-num" style={{ fontWeight: 600, color: 'var(--primary)', fontSize: '13px' }}>
+                      <td className="mono-num" style={{ fontWeight: 600, color: 'var(--primary)', fontSize: '12px', whiteSpace: 'nowrap' }}>
                         <DecryptedText text={b.batchReference} speed={25} />
                       </td>
-                      <td>
+                      <td style={{ whiteSpace: 'nowrap' }}>
                         <StatusBadge status={b.sourceType} size="sm" />
                       </td>
-                      <td style={{ fontSize: '13px' }}>{b.fileName}</td>
-                      <td style={{ fontWeight: 600 }}>
+                      <td style={{ fontSize: '12px', maxWidth: '150px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={b.fileName}>
+                        {b.fileName}
+                      </td>
+                      <td style={{ fontWeight: 600, fontSize: '12px' }}>
                         <AnimatedCounter end={b.totalRows} />
                       </td>
-                      <td style={{ color: '#16A34A', fontWeight: 600 }}>
+                      <td style={{ color: '#16A34A', fontWeight: 600, fontSize: '12px' }}>
                         <AnimatedCounter end={b.validRows} />
                       </td>
-                      <td style={{ color: b.rejectedRows > 0 ? '#DC2626' : '#64748B', fontWeight: 600 }}>
+                      <td style={{ color: b.rejectedRows > 0 ? '#DC2626' : '#64748B', fontWeight: 600, fontSize: '12px' }}>
                         <AnimatedCounter end={b.rejectedRows} />
                       </td>
-                      <td style={{ color: b.duplicateRows > 0 ? '#D97706' : '#64748B', fontWeight: 600 }}>
+                      <td style={{ color: b.duplicateRows > 0 ? '#D97706' : '#64748B', fontWeight: 600, fontSize: '12px' }}>
                         <AnimatedCounter end={b.duplicateRows} />
                       </td>
-                      <td>
+                      <td style={{ whiteSpace: 'nowrap' }}>
                         <StatusBadge status={b.status} size="sm" />
                       </td>
-                      <td style={{ fontSize: '12px', color: '#64748B' }}>
-                        {new Date(b.createdAt).toLocaleString()}
+                      <td style={{ fontSize: '11px', color: '#64748B', whiteSpace: 'nowrap' }} title={new Date(b.createdAt).toLocaleString()}>
+                        {new Date(b.createdAt).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                       </td>
-                      <td style={{ textAlign: 'right' }}>
+                      <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
                         <button
                           className="btn btn-secondary"
-                          style={{ fontSize: '12px', padding: '4px 10px' }}
+                          style={{ fontSize: '11px', padding: '4px 8px', whiteSpace: 'nowrap' }}
                           onClick={(e) => {
                             e.stopPropagation();
                             navigate(`/imports/${b.id}/validation`);
                           }}
                         >
-                          {b.status === 'VALIDATION_COMPLETED' || b.status === 'VALIDATED' ? 'Review & Confirm' : 'View Details'}
+                          {b.status === 'VALIDATION_COMPLETED' || b.status === 'VALIDATED' ? 'Review' : 'Details'}
                         </button>
                       </td>
                     </tr>

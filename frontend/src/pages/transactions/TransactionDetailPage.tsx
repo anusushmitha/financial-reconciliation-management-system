@@ -6,13 +6,9 @@ import { StatusBadge } from '../../components/Badge';
 import { LoadingSkeleton } from '../../components/LoadingSkeleton';
 import {
   ArrowLeft,
-  FileText,
   Layers,
   AlertTriangle,
   Code2,
-  Calendar,
-  CreditCard,
-  Hash,
 } from 'lucide-react';
 
 export const TransactionDetailPage: React.FC = () => {

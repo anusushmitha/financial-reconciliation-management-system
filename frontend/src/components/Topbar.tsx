@@ -7,7 +7,6 @@ import { Modal } from './Modal';
 import {
   Bell,
   Search,
-  Sliders,
   RotateCcw,
   Compass,
   Sparkles,
@@ -30,10 +29,10 @@ export const Topbar: React.FC<TopbarProps> = ({
   title,
   subtitle,
   onOpenCommandPalette,
-  isCompact = false,
-  onToggleDensity,
+  isCompact: _isCompact = false,
+  onToggleDensity: _onToggleDensity,
 }) => {
-  const { user, login } = useAuth();
+  const { user } = useAuth();
   const { addToast, history, unreadCount, markAllRead, clearHistory } = useToast();
   const navigate = useNavigate();
   const [showTour, setShowTour] = useState(false);

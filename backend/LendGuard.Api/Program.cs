@@ -1,147 +1,107 @@
-using System;
-using System.Linq;
-using System.Text;
-using System.Threading.RateLimiting;
-using LendGuard.Api.Hubs;
-using LendGuard.Api.Middlewares;
-using LendGuard.Api.Services;
-using LendGuard.Application;
-using LendGuard.Application.Common.Interfaces;
-using LendGuard.Infrastructure;
-using LendGuard.Infrastructure.Persistence;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.RateLimiting;
-using Microsoft.AspNetCore.Routing;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
-using Microsoft.IdentityModel.Tokens;
+using Npgsql;
+using LendGuard.Api.Features.Reconciliation;
+using LendGuard.Api.Features.Imports;
+
 
 var builder = WebApplication.CreateBuilder(args);
-var defaultUrl = Environment.GetEnvironmentVariable("ASPNETCORE_URLS");
-if (string.IsNullOrEmpty(defaultUrl))
-{
-    var urlArgIndex = Array.IndexOf(args, "--urls");
-    defaultUrl = urlArgIndex >= 0 && urlArgIndex + 1 < args.Length ? args[urlArgIndex + 1] : "http://localhost:5000";
-}
-builder.WebHost.UseUrls(defaultUrl);
 
-// 1. Add Infrastructure & Application layers
-builder.Services.AddInfrastructure(builder.Configuration);
-builder.Services.AddApplication();
+builder.Services.AddSingleton<CsvImportService>();
 
-// 1.1 Add SignalR & Notification Services
-builder.Services.AddSignalR();
-builder.Services.AddScoped<INotificationService, SignalRNotificationService>();
+// API services
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSingleton<DemoReconciliationService>();
+var connectionString =
+    builder.Configuration.GetConnectionString("LendGuard")
+    ?? throw new InvalidOperationException(
+        "LendGuard database connection string is missing.");
 
-// 2. Add Authentication & JWT
-var jwtSecret = builder.Configuration["JWT_SECRET"] ?? "LendGuard_Super_Secret_Key_For_Jwt_Authentication_Must_Be_Long_2026";
-var key = Encoding.UTF8.GetBytes(jwtSecret);
+builder.Services.AddSingleton<NpgsqlDataSource>(
+    _ => NpgsqlDataSource.Create(connectionString));
 
-builder.Services.AddAuthentication(options =>
-{
-    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-})
-.AddJwtBearer(options =>
-{
-    options.RequireHttpsMetadata = false;
-    options.SaveToken = true;
-    options.TokenValidationParameters = new TokenValidationParameters
-    {
-        ValidateIssuerSigningKey = true,
-        IssuerSigningKey = new SymmetricSecurityKey(key),
-        ValidateIssuer = false,
-        ValidateAudience = false,
-        ClockSkew = TimeSpan.Zero
-    };
-});
-
-// 3. Add CORS
+// CORS configuration for frontend
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAll", policy =>
-    {
-        policy.SetIsOriginAllowed(_ => true)
-              .AllowAnyMethod()
-              .AllowAnyHeader()
-              .AllowCredentials();
-    });
-});
-
-builder.Services.AddHttpClient();
-builder.Services.AddControllers();
-builder.Services.AddRateLimiter(options =>
-{
-    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-    options.AddPolicy("auth", context =>
-        RateLimitPartition.GetFixedWindowLimiter(
-            partitionKey: context.Connection.RemoteIpAddress?.ToString() ?? "anonymous",
-            factory: _ => new FixedWindowRateLimiterOptions
-            {
-                PermitLimit = 120,
-                Window = TimeSpan.FromMinutes(1),
-                QueueLimit = 0
-            }));
+    options.AddDefaultPolicy(policy =>
+        policy.WithOrigins(
+                "http://localhost:5173",
+                "http://127.0.0.1:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod());
 });
 
 var app = builder.Build();
 
-// 4. Seed Database on startup
-using (var scope = app.Services.CreateScope())
-{
-    var context = scope.ServiceProvider.GetRequiredService<LendGuardDbContext>();
-    var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
-    await DatabaseSeeder.SeedAsync(context, logger, app.Configuration);
-}
+// CSV Import endpoints
+app.MapCsvImportEndpoints();
 
-// 5. Middleware Pipeline
-if (app.Configuration.GetValue<bool>("REQUIRE_HTTPS") || app.Environment.IsProduction())
-{
-    app.UseHttpsRedirection();
-}
+// Database-backed reconciliation
+app.MapDatabaseReconciliationEndpoints();
 
-// Enterprise Security Headers
-app.Use(async (context, next) =>
-{
-    context.Response.Headers["X-Content-Type-Options"] = "nosniff";
-    context.Response.Headers["X-Frame-Options"] = "DENY";
-    context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
-    context.Response.Headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
-    await next();
-});
+// Enable CORS
+app.UseCors();
 
-app.UseMiddleware<ExceptionHandlingMiddleware>();
-app.UseCors("AllowAll");
-app.UseRateLimiter();
-app.UseAuthentication();
-app.UseAuthorization();
-app.MapControllers();
-app.MapHub<LendGuardHub>("/hubs/lendguard");
-
-// Lightweight OpenAPI / Endpoint Discovery Catalog (Zero external NuGet dependency)
-app.MapGet("/api/v1/openapi.json", (EndpointDataSource endpointSource) =>
-{
-    var routes = endpointSource.Endpoints
-        .OfType<RouteEndpoint>()
-        .Select(e => new
-        {
-            route = e.RoutePattern.RawText,
-            methods = e.Metadata.GetMetadata<HttpMethodMetadata>()?.HttpMethods ?? new[] { "ANY" }
-        })
-        .OrderBy(r => r.route)
-        .ToList();
-
-    return Results.Ok(new
+// Health check endpoints
+app.MapGet(
+    "/api/v1/health/database",
+    async (NpgsqlDataSource dataSource) =>
     {
-        openapi = "3.0.1",
-        info = new { title = "LendGuard Enterprise Reconciliation API", version = "v2.0" },
-        endpointCount = routes.Count,
-        endpoints = routes
+        try
+        {
+            await using var connection =
+                await dataSource.OpenConnectionAsync();
+
+            await using var command =
+                new NpgsqlCommand("SELECT 1", connection);
+
+            var result = await command.ExecuteScalarAsync();
+
+            return Results.Ok(new
+            {
+                status = "Healthy",
+                database = "PostgreSQL",
+                connected = Convert.ToInt32(result) == 1
+            });
+        }
+        catch (Exception)
+        {
+            return Results.Problem(
+                title: "Database connection failed",
+                statusCode: 503);
+        }
     });
-}).AllowAnonymous();
+
+app.MapGet("/api/v1/health", () =>
+    Results.Ok(new
+    {
+        status = "Healthy",
+        service = "LendGuard.Api"
+    }));
+
+// Feature 1: Reconciliation Evidence Explorer
+// Demo data is currently stored in memory.
+app.MapGet(
+    "/api/v1/demo/reconciliation/evidence",
+    (DemoReconciliationService service) =>
+        Results.Ok(service.GetEvidence()));
+
+// Feature 2: What-If Reconciliation Simulation
+// This endpoint does not persist or mutate business records.
+app.MapPost(
+    "/api/v1/demo/reconciliation/simulate",
+    (SimulationRequest request, DemoReconciliationService service) =>
+    {
+        if (request.DateToleranceDays is < 0 or > 30 ||
+            request.AmountTolerance < 0m)
+        {
+            return (IResult)Results.BadRequest(new
+            {
+                message =
+                    "Date tolerance must be 0–30 days and amount tolerance must be non-negative."
+            });
+        }
+
+        return Results.Ok(service.Simulate(request));
+    });
+
 
 app.Run();
